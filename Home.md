@@ -1,6 +1,6 @@
 Welcome to the Dome Keeper Modding Docs!
 
-1. Modding Overview
+1. [Modding Overview](https://github.com/DomeKeeperMods/Docs/wiki#modding-overview)
 2. [For Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
 3. For Developers
   * Getting Started

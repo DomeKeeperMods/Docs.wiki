@@ -1,3 +1,5 @@
+🚧 **THIS WIKI IS UNDER CONSTRUCTION!** 🚧
+
 # Welcome to the Dome Keeper Modding Wiki!
 
 ## Modding Overview

@@ -1,10 +1,12 @@
-# Prerequisites
+# Getting Started as a Mod Developer
+
+## Prerequisites
 - Own Dome Keeper on Steam.
 - Download [GodotSteam 3.5.1](https://github.com/CoaguCo-Industries/GodotSteam/releases/tag/g351-s155-gs3184).
 - Download the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp).
 - Read through the [Guide for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players) to understand how mods are used.
 
-# Decompiling and Running
+## Decompiling and Running
 **Dome Keeper** is developed in [GodotSteam](https://godotsteam.com/), an forked version of the Godot Engine that supports the Steam API. If you use the regular Godot Engine, it lacks the neccessary tools for interfacing with Steam. Trying to run the game from the regular Godot Engine build produces an Error message.
 
 Decompile the game from your install location (`...\Steam\steamapps\common\Dome Keeper`) using **GDRETools **by selecting `RE Tools > Recover Project`. After decompilation, launch the Godot Engine and import the decompiled game to start developing a mod.

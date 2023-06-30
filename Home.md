@@ -15,10 +15,10 @@ As a **Player**, you want to head [over here](https://github.com/DomeKeeperMods/
    - [Risks of modding your game](https://github.com/DomeKeeperMods/Docs/wiki/For-Players#risks-of-modding-your-game)
 
 # 👨‍💻 For Mod Developers
-As a **Developer** you can check out our [documentation](https://github.com/DomeKeeperMods/Docs/wiki/For-Developers) to make it as easy as possible getting started quickly and easily.
-- [For Developers - Getting Started](https://github.com/DomeKeeperMods/Docs/wiki/For-Developers)
-   - [Prerequisites](https://github.com/DomeKeeperMods/Docs/wiki/For-Developers#prerequisites)
-   - [Decompiling and Running](https://github.com/DomeKeeperMods/Docs/wiki/For-Developers#prerequisites)
+As a **Developer** you can check out our [documentation](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Getting-Started) to make it as easy as possible getting started quickly and easily.
+- [For Developers - Getting Started](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Getting-Started)
+   - [Prerequisites](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Getting-Started#prerequisites)
+   - [Decompiling and Running](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Getting-Started#prerequisites)
 - [Devs: Your first Mod](#)
 - [Devs: Dome Keeper Systems](#)
 - [Devs: Tools](#)

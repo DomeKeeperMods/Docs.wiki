@@ -11,6 +11,8 @@
 
 Decompile the game from your install location (`...\Steam\steamapps\common\Dome Keeper`) using **GDRETools **by selecting `RE Tools > Recover Project`. After decompilation, launch the Godot Engine and import the decompiled game to start developing a mod.
 
+## ⚠ Rules
+
 ⚠ **You are allowed to use the decompiled project for developing your mods if you follow the following rules** ⚠
 
 ❌ Do not distribute Dome Keeper in binary or in decompiled form - this includes the pck!

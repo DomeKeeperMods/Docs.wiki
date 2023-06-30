@@ -28,4 +28,4 @@ As a **Developer** you can check out our [documentation](https://github.com/Dome
    - [Translation files](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Best-Practices#translation-files)
 - [Devs: Distribution](#)
 - [Devs: Community and Feedback](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Community-and-Feedback)
-- [Devs: Legal/EULA](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Legal---EULA)
+- [Devs: Legal/EULA](https://github.com/DomeKeeperMods/Docs/wiki/Devs:-Legal)

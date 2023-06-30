@@ -1,5 +1,3 @@
-# Welcome to the Dome Keeper Modding Docs!
-
 ## Modding Overview
 This wiki is the best place to get started getting any information about [Modding](https://en.wikipedia.org/wiki/Video_game_modding) [Dome Keeper](https://store.steampowered.com/app/1637320/Dome_Keeper/).
 

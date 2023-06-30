@@ -1,10 +1,8 @@
 Welcome to the Dome Keeper Modding Docs!
 
-## Outline
-
-* Modding Overview
-* For Players
-* For Developers
+1. Modding Overview
+2. [For Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
+3. For Developers
   * Getting Started
   * Your first Mod
   * Dome Keeper Systems
@@ -13,3 +11,6 @@ Welcome to the Dome Keeper Modding Docs!
   * Distribution
   * Community and Feedback
   * Legal
+
+
+# Modding Overview

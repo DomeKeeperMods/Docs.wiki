@@ -1,15 +1,19 @@
+In this part, we will learn how to add HUD elements and how to interact with the `Data` system of Dome Keeper.
+
+## Creating a new HUD element
 When planning to add a new HUD element, it's recommended to check out how the original HUD elements work.
 
-As always when creating new mod content, it's best to look into the content that is already in the game. You can find some of the HUD elements in `res://content/hud`.
+💡 **Tip:** As always when creating new mod content, it's best to look into the content that is already in the game. You can find some of the HUD elements in `res://content/hud`.
 
 For this tutorial we won't go into too much detail on how Godot's UI system works or how the new HUD scene is created. If you are interested in a deep dive into nodes of the `Control` class, make sure to check out the [official documentation](https://docs.godotengine.org/en/3.6/tutorials/ui/index.html).
 
 🚨 **If this is a bit too much for you**, feel free to copy the `content/hud/DrillbertSleepingIndicator.tscn` scene/file from the [Example Mod](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator) to your first mod.
 
-## Adding the HUD element to the Game
 Let's assume you created the new HUD elements scene, added a script extending `HudElement` ([more about this here](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)) and setup working values for the HudElement properties.
 
 The new scene is saved at `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn` - now let's add it to the game!
+
+## Adding the HUD element to the Game
 
 To do this, we need to add some code to our `mod_main.gd` file:
 ```GDScript
@@ -66,7 +70,7 @@ The next step is to listen to changes of this property. As the HUD element is th
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.gd`
 ```GDScript
 func _ready():
-	Data.listen(self, "drillbert.sleeping")
+	Data.listen(self, "drillbert.sleeping", true)
 ```
 
 💡 **Tip:** By holding `CTRL` and left clicking on highlighted function names, you will jump to the corresponding function. Try it with `listen` in `Data.listen`
@@ -86,3 +90,81 @@ func propertyChanged(property:String, oldValue, newValue):
 ```
 
 This code will hide and show certain nodes, based on the value of `drillbert.sleeping`.
+
+The mod is now working and pretty much "feature complete".
+
+But there are a couple of things we can do to improve it and make it work nicer.
+
+## Add support for loading games
+A lot of nodes have `serialize` and `deserialize` functions that are used to save and load the element.
+We can also find those in the vanilla `Drillbot.gd`. To support loading games and update our mod correctly, we can extend this function:
+```GDScript
+func deserialize(data: Dictionary):
+	.deserialize(data)
+	if state == State.SLEEPING:
+		Data.apply("drillbert.sleeping", true)
+```
+
+This will apply the correct value to our new `Data` property and like this, also update the HUD element.
+
+## Only show when having Drillbert
+We only want to show the new HUD element if the player unlocked Drillbert as a gadget!
+
+Knowing how `Data` works, we can listen to the property `drillbot.headcount` as this will change when the player gets the Drillbert gadget.
+
+Let's change some code in our `mod_main.gd`:
+
+```GDScript
+func _ready():
+	ModLoaderLog.info("Done", MYMODNAME_LOG)
+	add_to_group("mod_init")
+	StageManager.connect("level_ready", self, "listenToDrillbot")
+
+func listenToDrillbot():
+	Data.listen(self, "drillbot.headcount")
+
+func propertyChanged(property:String, oldValue, newValue):
+	match property:
+		# ONLY LOWERCASE HERE
+		"drillbot.headcount":
+			if newValue == 1:
+				addDrillbertHud()
+
+func addDrillbertHud():
+	var _hud = Level.hud.addHudElement({"hud": "mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn"})
+```
+
+## Make it work with Drilliam
+Drillbert comes with an upgrade to add Drilliam, his sibling. Now we have a new scenario: two sleeping little "Drillberts", one wakes up, the other one is still sleeping. The HUD will update for waking up one of them, but the other is still asleep. This is a bit problematic. So let's update our code to take this into account.
+
+We should change the code in the `Drillbots.gd`:
+```GDScript
+func _ready():
+	for drillbert in get_tree().get_nodes_in_group("drillbots"):
+		if drillbert.state == State.SLEEPING:
+			return
+	Data.apply("drillbert.sleeping", false)
+
+func deserialize(data: Dictionary):
+	.deserialize(data)
+	if state == State.SLEEPING:
+		Data.apply("drillbert.sleeping", true)
+
+func setState(to):
+	.setState(to)
+	if to == State.SLEEPING:
+		Data.apply("drillbert.sleeping", true)
+	else:
+		for drillbert in get_tree().get_nodes_in_group("drillbots"):
+			if drillbert.state == State.SLEEPING:
+				return
+		Data.apply("drillbert.sleeping", false)
+```
+
+This way, the icon will only display Drillbert being awake when both of the siblings are awake.
+
+With this change, the mod is complete and we can upload it to the Steam Workshop!
+We always recommend testing a few different scenarios with a new mod, like saving & loading. Different maps, modes etc.
+The [tips over here](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod) can really help you to speed up the process!
+
+**✨ Next Step: [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)**

@@ -112,5 +112,24 @@ Ideally use these to add you mod content to the game.
 
 `Data.registerGameMode("Deathmatch")`
 
-# Parse YAML files
-`Data` has two functions that parse YAML files
+# Parse YAML files to Add/Update Upgrades and Properties
+`Data` has two functions that parse YAML files and add or update the games gadgets/upgrades.
+It's the same function that Dome Keeper uses to initially add all the upgrades and properties to the game.
+
+This can also be used to change properties via a YAML file or to add your own things to the game.
+
+Most commonly, `parseUpgradesYaml` will be used by mods.
+
+## parseUpgradesYaml
+Using `Data.parseUpgradesYaml(upgradesPath:String)`, you can parse a `.yaml` file that has a similar format to the original `upgrades.yaml`.
+
+🚨 **Important:** these yaml parsing functions do NOT support the complete yaml syntax! Make sure to look into the original `upgrades.yaml` file to see what can be used and what can't!
+
+**❗ Example:**
+
+Have a look in the `upgrades.yaml` in the [Hydra Launcher mod](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/yaml/upgrades.yaml) to understand how new properties and upgrades are defined.
+
+This file is then parsed in the mod's `modInit()` function:
+`Data.parseUpgradesYaml("path/to/upgrades.yaml")`
+
+`Data` then parses the new gadget, it's upgrades and the properties and sets everything up.

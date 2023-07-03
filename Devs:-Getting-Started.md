@@ -26,7 +26,7 @@
 ***
 
 
-## Decompiling using GDRETools
+## 🔧 Decompiling using GDRETools
 
 The first step is to decompile the game using [GDRETools](https://github.com/bruvzg/gdsdecomp/releases).
 1. Start **GDRETools**
@@ -46,4 +46,38 @@ The first step is to decompile the game using [GDRETools](https://github.com/bru
 After decompilation, launch the Godot Engine and import the decompiled game to start developing a mod.
 
 ### Godot Engine and GodotSteam
-**Dome Keeper** is developed in [GodotSteam](https://godotsteam.com/), an forked version of the Godot Engine that supports the Steam API. If you use the regular Godot Engine, it lacks the neccessary tools for interfacing with Steam. Trying to run the game from the regular Godot Engine build produces an Error message.
+**🚨 Important:** Dome Keeper is developed in [GodotSteam](https://godotsteam.com/), an forked version of the Godot Engine that supports the Steam API. If you use the regular Godot Engine, it lacks the neccessary tools for interfacing with Steam. Trying to run the game from the regular Godot Engine build produces an Error message.
+
+To open your freshly decompiled project, open GodotSteam and click `Import`.
+
+![wiki_open_project_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/e9ce7af6-5dce-4ec2-99a9-74bca7b5e374)
+
+Next, find the `project.godot` file in the destination folder where you decompiled the pck file to. Click `Open` and `Import & Edit`.
+
+![wiki_open_project_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/87cbc56f-eab3-48ed-b4c1-bf631bd6208f)
+
+The project will open now. On the first time, **this can take a little while**.
+
+## Starting the Game
+
+When the project is opened in Godot, you can run the project at any time by clicking the arrow in the top right corner.
+
+![wiki_open_project_3](https://github.com/DomeKeeperMods/Docs/assets/9423774/1ce088ed-005e-4584-9a42-732eae0018f5)
+
+Alternatively you can press `F5` to run the project.
+
+## Translation Server fix
+
+There can be issues with the projects translation files after decompilation, you will notice it by errors in the console or when the game has text that looks like this:
+
+![wiki_open_project_4](https://github.com/DomeKeeperMods/Docs/assets/9423774/adc907ac-ec35-4fbf-84d4-afd04f03ad3d)
+
+To fix this, find the `FixCsv.tscn` file in Godot's File System (by default it is located in the lower right of the Godot Engine window).
+
+![wiki_fix_translation_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/51b2baa4-cd09-43d4-b723-a8b48cf20b1c)
+
+Open the scene by double clicking and run it by either clicking the `Play Scene` button in the top right or by pressing `F6`.
+
+![wiki_fix_translation_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/90e32847-fd74-4a7c-84cd-a78b0d5b5095)
+
+After a short while, everything should be done and the translations are fixed.

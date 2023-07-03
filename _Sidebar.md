@@ -14,9 +14,8 @@
    - [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)
 ### Advanced
 - [Testing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod)
-- Translations
+- [Translations](https://github.com/DomeKeeperMods/Docs/wiki/Translations)
 - Overwriting resources
-- YAML parsing
 
 ### Deep Dive
 - Dome Keeper Systems

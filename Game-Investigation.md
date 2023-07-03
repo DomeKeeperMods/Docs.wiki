@@ -49,6 +49,8 @@ func goToSleep():
 In here, Drillbert is set into the sleep state and it would be the perfect place for our mod to get this information.
 
 
-
 ## Conclusion
 There are different ways of looking through the games code and assets to find what you need.
+It's often the first step of working on a mod and also the part of the work that takes a lot of time.
+
+**✨ Next Step: [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)**

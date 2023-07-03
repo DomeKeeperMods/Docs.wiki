@@ -21,8 +21,7 @@
 ### Deep Dive
 - Dome Keeper Systems
    - [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
-   - Data.registerXXX
-   - Upgrades/Properties.yaml
+   - Upgrades and the Tech Tree
    - Level, LevelStage, Map
    - Palette
    - [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)

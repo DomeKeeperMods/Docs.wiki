@@ -3,7 +3,7 @@
 ## Prerequisites
 - Own Dome Keeper on Steam.
 - Download [GodotSteam 3.5.1](https://github.com/CoaguCo-Industries/GodotSteam/releases/tag/g351-s155-gs3184).
-- Download the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp).
+- Download the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp/releases) in the releases section of their GitHub repo.
 - Read through the [Guide for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players) to understand how mods are used.
 
 ## Decompiling and Running

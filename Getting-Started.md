@@ -1,5 +1,3 @@
-# Getting Started as a Mod Developer
-
 ## Prerequisites
 - Own Dome Keeper on Steam.
 - Download [GodotSteam 3.5.1](https://github.com/CoaguCo-Industries/GodotSteam/releases/tag/g351-s155-gs3184).

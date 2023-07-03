@@ -33,4 +33,56 @@ With this code, our new `addDrillbertHud()` method will be called each time a ne
 
 ## Connecting the HUD element
 There are a lot of ways to communicate between the extended `Drillbot.gd` script and our user interface.
-One of the easiest ways to do this is by making use of the `Data` singleton / class.
+One of the easiest ways to do this is by making use of the `Data` singleton / class. You can read more about `Data` [here](https://github.com/DomeKeeperMods/Docs/wiki/Data-class).
+
+
+### Add a new Data property
+Let's create a new property in Data with this code in our `Drillbot.gd`:
+
+`res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
+```GDScript
+func _ready():
+	Data.apply("drillbert.sleeping", false)
+```
+This will add a new property to `Data` and set it's value to false.
+
+To change this value, we also add new code to the other two functions and replace our `print` lines:
+
+`res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
+```GDScript
+func goToSleep():
+	.goToSleep()
+	Data.apply("drillbert.sleeping", true)
+
+func wakeUp():
+	.wakeUp()
+	Data.apply("drillbert.sleeping", false)
+```
+
+### Listen to Data changes
+
+The next step is to listen to changes of this property. As the HUD element is the place where we want to react to a change to this property, this is also where we need to add the following code:
+
+`res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.gd`
+```GDScript
+func _ready():
+	Data.listen(self, "drillbert.sleeping")
+```
+
+💡 **Tip:** By holding `CTRL` and left clicking on highlighted function names, you will jump to the corresponding function. Try it with `listen` in `Data.listen`
+
+Above the `listen` function in `Data.gd` you will find boilerplate code on how to implement the function. We will use this template to build the code to react to the change of the property in our HUD Element script:
+```GDScript
+func propertyChanged(property:String, oldValue, newValue):
+	match property:
+		# ONLY LOWERCASE HERE
+		"drillbert.sleeping":
+			if newValue == true:
+				$Sleeping.show()
+				$Awake.hide()
+			elif newValue == false:
+				$Sleeping.hide()
+				$Awake.true()
+```
+
+This code will hide and show certain nodes, based on the value of `drillbert.sleeping`.

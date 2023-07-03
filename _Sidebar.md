@@ -24,7 +24,7 @@
    - Upgrades/Properties.yaml
    - Level, LevelStage, Map
    - Palette
-   - HUD: Layout Weights/Priority
+   - [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
 - Dome Keeper Tools
    - Palette Recolor
 

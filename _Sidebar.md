@@ -1,4 +1,10 @@
 
+<style>
+list{
+    text.size:2rem;
+}
+</style>
+
 <img src="img/domekeeper_logo.png" alt="drawing" width="100%"/>
 
 ### Dome Keeper Modding Wiki

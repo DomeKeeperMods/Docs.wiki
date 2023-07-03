@@ -38,6 +38,9 @@ By clicking on `Remote` (only available while the game is running), you can have
 
 Here you can see all the nodes that are currently in the game, including your mod. In the Inspector you can inspect all the real values or variables during runtime.
 
+## Testing your Mod Zip locally
+TBD
+
 ## Testing your Mod in Steam
 You can zip your mod, just like you would do before uploading it into the Steam Workshop and test it via Steam. To do so, browse to the Steam Workshop folder in your Steam folder:
 

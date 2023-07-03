@@ -5,6 +5,9 @@ You can download mods directly from the [Steam Workshop](https://steamcommunity.
 
 You can set up different mod profiles and enable and disable your downloaded mods in the game's main menu.
 
+## Can I use mods on other Platforms than Steam?
+At the moment we only support Mods on Steam.
+
 ## Can I compete in the leaderboards with mods?
 Using mods will disable the Prestige leaderboards to keep things fair. You will get a warning about this when trying to play Prestige mode using mods.
 

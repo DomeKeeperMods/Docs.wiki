@@ -6,8 +6,14 @@
 - [Modding for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
 ### For Developers
 - [Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
-- [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
+   - [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
+   - [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)
+   - [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)
+   - [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)
+- [Testing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod)
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/devs/Best-Practices)
+- [Community and Feedback](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)
+- [Legal](https://github.com/DomeKeeperMods/Docs/wiki/Legal)
 
 
 ### Join our Discord

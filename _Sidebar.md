@@ -21,6 +21,7 @@
 ### Deep Dive
 - Dome Keeper Systems
    - [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
+   - [Common Mod Hooks](https://github.com/DomeKeeperMods/Docs/wiki/Common-Mod-Hooks)
    - Upgrades and the Tech Tree
    - Level, LevelStage, Map
    - Palette

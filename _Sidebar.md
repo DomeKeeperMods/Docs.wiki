@@ -10,7 +10,8 @@
 - [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
    - [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)
    - [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)
-   - [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)
+   - [Adding HUD Elements and Connect it](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)
+   - [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)
 ### Advanced
 - [Testing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod)
 - Translations

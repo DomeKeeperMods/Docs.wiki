@@ -19,7 +19,7 @@
 
 ### Deep Dive
 - Dome Keeper Systems
-   - Data
+   - [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
    - Data.registerXXX
    - Upgrades/Properties.yaml
    - Level, LevelStage, Map

@@ -1,4 +1,7 @@
-# Modding your Game
+## Modding your Game
+Modding your game can add new content to it or enhance your experience!
+
+We definitely recommend checking out some of the fantastic mods from our community!
 
 ## Where to get mods
 You can download mods directly from the [Steam Workshop](https://steamcommunity.com/app/1637320/workshop/).

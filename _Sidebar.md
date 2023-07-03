@@ -1,7 +1,8 @@
 Dome Keeper Modding Wiki
 
-**[Home](Home.md)**
-- [Players](For-Players.md)
+**[Home](https://github.com/DomeKeeperMods/Docs/wiki/Home)**
+- [Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
 - Developers
-   - [Getting Started (decompiling)](Getting-Started.md)
-   - [Your first Mod](Your-first-Mod.md)
+   - [Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
+   - [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
+   - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/devs/Best-Practices)

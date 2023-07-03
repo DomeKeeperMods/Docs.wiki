@@ -81,3 +81,5 @@ Open the scene by double clicking and run it by either clicking the `Play Scene`
 ![wiki_fix_translation_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/90e32847-fd74-4a7c-84cd-a78b0d5b5095)
 
 After a short while, everything should be done and the translations are fixed.
+
+**✨ Next Step: [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)**

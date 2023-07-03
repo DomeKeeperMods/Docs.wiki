@@ -1,6 +1,6 @@
 <img src="img/domekeeper_logo.png" alt="drawing" width="100%"/>
 
-### Dome Keeper Modding Wiki
+### [Dome Keeper Modding Wiki](https://github.com/DomeKeeperMods/Docs/wiki/Home)
 
 - [Home](https://github.com/DomeKeeperMods/Docs/wiki/Home)
    - [Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)

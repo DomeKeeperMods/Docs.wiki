@@ -87,3 +87,9 @@ For our example, this is the URL:
 `https://steamcommunity.com/sharedfiles/filedetails/?id=2996273695`
 The item ID would be:
 `2996273695`
+
+## Finalize
+After you finished uploading your mod, editing the title and description and setting it to public, we recommend giving your mod one last try.
+Press the `Subscribe` button, start the game and enjoy your mod!
+
+And of course, let us know and [join the community](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)!

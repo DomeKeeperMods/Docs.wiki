@@ -2,9 +2,10 @@
 
 ## [Dome Keeper Modding Wiki](https://github.com/DomeKeeperMods/Docs/wiki/Home)
 
+### [For Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
+
 ***
 
-### [(https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
 ### For Developers
 [Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
 [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)

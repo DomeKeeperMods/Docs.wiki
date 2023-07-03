@@ -102,4 +102,9 @@ and
 `func modInit():`
 are specific to Dome Keeper. The first line will add the mod to the group `mod_init` and Dome Keeper will call the function `modInit()` after the game is done loading.
 
-With this setup we can continue to create our Mod!
+## Testing the Mod
+With the directory and the two files created, we can already test our new mod in the game!
+[Start the project](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started#starting-the-game) and click modding in the main menu.
+If everything was done right, you should see your new mod in the list:
+
+![wiki_first_mod_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/9c8d5e6f-97b8-4228-8e55-5289e34f6416)

@@ -4,6 +4,7 @@ After [decompiling and importing Dome Keeper](https://github.com/DomeKeeperMods/
 You probably already have an idea for what you want to mod!
 
 For this introduction, the plan is to add a "**Drillbert Sleep Indicator**" to the user interface of the game.
+The finished example can be [downloaded here](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator).
 
 ![domekeeper_mod_drillbert_sleep_indicator](https://github.com/DomeKeeperMods/Docs/assets/9423774/9bd9ae77-c98f-44d3-962e-4af71f93dc45)
 

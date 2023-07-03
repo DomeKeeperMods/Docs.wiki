@@ -6,7 +6,7 @@
 - [Modding for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
 ### For Developers
 - [Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
-   - [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
+- [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
    - [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)
    - [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)
    - [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)

@@ -20,6 +20,15 @@ The most important documentation pages of the Mod Loader to get started are:
 - [Mod Files](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Files)
 - [Mod Loader API](https://github.com/GodotModding/godot-mod-loader/wiki/ModLoader-API)
 
+## Enable mods in the local project
+
+To make Dome Keeper load the mods when you test the game locally, one setting must be enabled.
+Find the `res://addons/mod_loader/options/profiles/current.tres` file in Godot's File System and double click it.
+
+![wiki_first_mod_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/8b4238c3-9984-4e3e-9eb7-974c96358378)
+
+🚨 **Make sure the `Enable Mods` checkbox is active in the Inspector (top right by default).**
+
 ## Creating a new mod
 To start creating a new mod, we first have to create a couple of files ([GDScript Mod Loader docs](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure)).
 
@@ -36,15 +45,61 @@ For the main mod folder name (Author-ModName), you should select something short
 
 With these two files and the folder name, your mod will be recognized by the Mod Loader.
 
-To make Dome Keeper load the mods when you test the game locally, one setting must be enabled.
-Find the `res://addons/mod_loader/options/profiles/current.tres` file in Godot's File System and double click it.
+Let's create those two files.
 
-![wiki_first_mod_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/8b4238c3-9984-4e3e-9eb7-974c96358378)
+### manifest.json
+In the `manifest.json`, general information about the mod is stored. The mod's name, author(s), website url, version information etc.
+In our example, the file looks like this:
+```json
+{
+	"name": "DrillbertSleepIndicator",
+	"namespace": "Raffa",
+	"version_number": "1.0.0",
+	"description": "Adds a Drillbert Sleep warning indicator to the game's UI.",
+	"website_url": "https://",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"incompatibilities": [],
+			"authors": ["Raffaele Picca"],
+			"compatible_mod_loader_version": ["3.0.0"],
+			"compatible_game_version": ["2.6"],
+			"config_defaults": {}
+		}
+	}
+}
+```
 
-🚨 **Make sure the `Enable Mods` checkbox is active in the Inspector (top right by default).**
+### mod_main.gd
+This is the mods main code file. Mods in Dome Keeper are written in the `GDScript` language (just like Dome Keeper itself).
+There is an extensive documentation about GDScript over at the [Godot Engine docs](https://docs.godotengine.org/en/3.6/tutorials/scripting/gdscript/index.html).
 
-## Integrating the mod into the game
-## Adding new properties to Data
-## Overwriting a file
-## Extending a file
-## Testing your mod
+💡 **Tip:** You can press `F1` (Alt+Space on Mac) inside the Godot Engine to open the Documentation Search.
+
+In this file, your mod is initialized and setup.
+You can find an example at the [Mod Loader Docs](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Files#mod_maingd), but in Dome Keeper, there is one additional part / method that can be very useful.
+
+Here is the example code. You can get away with less, but this setup is easily expendable:
+```GDScript
+extends Node
+
+const MYMODNAME_LOG = "Raffa-DrillbertSleepIndicator"
+
+func _init(modLoader = ModLoader):
+	ModLoaderLog.info("Init", MYMODNAME_LOG)
+
+func _ready():
+	ModLoaderLog.info("Done", MYMODNAME_LOG)
+	add_to_group("mod_init")
+
+func modInit():
+	pass
+
+```
+The lines:
+`add_to_group("mod_init")`
+and
+`func modInit():`
+are specific to Dome Keeper. The first line will add the mod to the group `mod_init` and Dome Keeper will call the function `modInit()` after the game is done loading.
+
+With this setup we can continue to create our Mod!

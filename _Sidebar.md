@@ -1,16 +1,32 @@
 <img src="img/domekeeper_logo.png" alt="drawing" width="100%"/>
 
-## [Dome Keeper Modding Wiki](https://github.com/DomeKeeperMods/Docs/wiki/Home)
+# [Dome Keeper Modding Wiki](https://github.com/DomeKeeperMods/Docs/wiki/Home)
 
-### For Players
+## For Players
 - [Modding for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
-### For Developers
+## For Developers
+### Beginners
 - [Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
 - [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
    - [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)
    - [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)
    - [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)
+### Advanced
 - [Testing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod)
+- Translations
+- Overwriting resources
+- YAML parsing
+
+### Deep Dive
+- Dome Keeper Systems
+   - Data
+   - Data.registerXXX
+   - Upgrades/Properties.yaml
+   - Level, LevelStage, Map
+   - Palette
+   - HUD: Layout Weights/Priority
+
+### General
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/devs/Best-Practices)
 - [Community and Feedback](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)
 - [Legal](https://github.com/DomeKeeperMods/Docs/wiki/Legal)

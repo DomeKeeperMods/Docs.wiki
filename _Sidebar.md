@@ -25,6 +25,8 @@
    - Level, LevelStage, Map
    - Palette
    - HUD: Layout Weights/Priority
+- Dome Keeper Tools
+   - Palette Recolor
 
 ### General
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/devs/Best-Practices)

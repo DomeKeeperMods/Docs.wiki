@@ -82,7 +82,7 @@ func propertyChanged(property:String, oldValue, newValue):
 				$Awake.hide()
 			elif newValue == false:
 				$Sleeping.hide()
-				$Awake.true()
+				$Awake.show()
 ```
 
 This code will hide and show certain nodes, based on the value of `drillbert.sleeping`.

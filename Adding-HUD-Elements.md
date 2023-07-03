@@ -167,4 +167,6 @@ With this change, the mod is complete and we can upload it to the Steam Workshop
 We always recommend testing a few different scenarios with a new mod, like saving & loading. Different maps, modes etc.
 The [tips over here](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod) can really help you to speed up the process!
 
+![domekeeper_mod_drillbert_sleep_indicator](https://github.com/DomeKeeperMods/Docs/assets/9423774/9bd9ae77-c98f-44d3-962e-4af71f93dc45)
+
 **✨ Next Step: [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)**

@@ -5,7 +5,7 @@ You can download mods directly from the [Steam Workshop](https://steamcommunity.
 
 You can set up different mod profiles and enable and disable your downloaded mods in the game's main menu.
 
-## Can I use mods on other Platforms than Steam?
+## Can I use mods on other platforms than Steam?
 At the moment we only support Mods on Steam.
 
 ## Can I compete in the leaderboards with mods?

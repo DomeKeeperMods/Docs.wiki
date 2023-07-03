@@ -108,3 +108,5 @@ With the directory and the two files created, we can already test our new mod in
 If everything was done right, you should see your new mod in the list:
 
 ![wiki_first_mod_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/9c8d5e6f-97b8-4228-8e55-5289e34f6416)
+
+**✨ Next Step: [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)**

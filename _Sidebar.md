@@ -15,7 +15,7 @@
 ### Advanced
 - [Testing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod)
 - [Translations](https://github.com/DomeKeeperMods/Docs/wiki/Translations)
-- Overwriting resources
+- [Overwriting Resources](https://github.com/DomeKeeperMods/Docs/wiki/Overwriting-Resources)
 
 ### Deep Dive
 - Dome Keeper Systems

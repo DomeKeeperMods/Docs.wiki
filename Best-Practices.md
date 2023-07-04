@@ -8,5 +8,6 @@ For everything else, use the GDScript Style Guide.
 ## Project Setup for a Mod
 soon
 
-## Translation files
-soon
+## Extend before Overwrite
+
+## Code conventions

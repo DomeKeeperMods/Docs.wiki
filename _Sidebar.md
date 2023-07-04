@@ -29,7 +29,7 @@
    - Palette Recolor
 
 ### General
-- [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/devs/Best-Practices)
+- [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices)
 - [Community and Feedback](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)
 - [Legal](https://github.com/DomeKeeperMods/Docs/wiki/Legal)
 

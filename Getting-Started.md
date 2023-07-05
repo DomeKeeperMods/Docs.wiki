@@ -1,28 +1,37 @@
+## Modding Intro and Rules
+
+**Welcome, Mod Developer!**
+
+Your creativity adds a vibrant dimension to Dome Keeper. By decompiling the game and using it to develop a mod, you are agreeing to our Modding End User License Agreement (EULA) and the following guidelines. Let's cultivate a thriving and safe modding community together.
+
+⚠ **You are allowed to use the decompiled project for developing your mods if you accept the following rules** ⚠
+
+❗ The distribution of Dome Keeper in its binary or decompiled forms, including the pck, is prohibited.
+
+❗ When using version control systems (like GitHub, GitLab, etc.), you are required to use a private repository or add only your modded files. Utilize an appropriate .gitignore file to assist with this.
+
+❗ The Dome Keeper source code and/or assets are to be used exclusively for creating mods for Dome Keeper.
+
+❗ Creation of Dome Keeper versions for other platforms, such as homebrew, mobile, etc., is not allowed.
+
+❗ Your mods should be free from any form of malware, hacks, or advertisements.
+
+❗ While we encourage creativity, remember that mods must not be commercialized or used for financial gain. However, you are allowed to accept donations for your time through platforms like Patreon, or through sponsorships.
+
+❗ If you do not want to aggree to our Modding End User License Agreement (EULA) or the guidelines above, decompiling or modding Dome Keeper is now allowed.
+
+By adhering to these guidelines, we can ensure a respectful and enjoyable modding experience for all Dome Keeper fans.
+
+Thank you, and happy modding!
+
+
+***
+
 ## Prerequisites
 - Own Dome Keeper on Steam.
 - Download [GodotSteam 3.5.1](https://github.com/CoaguCo-Industries/GodotSteam/releases/tag/g351-s155-gs3184).
 - Download the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp/releases) in the releases section of their GitHub repo.
 - Read through the [Guide for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players) to understand how mods are used.
-
-***
-
-## ⚠ Rules
-
-⚠ **You are allowed to use the decompiled project for developing your mods if you follow the following rules** ⚠
-
-❌ Do not distribute Dome Keeper in binary or in decompiled form - this includes the pck!
-
-❌ When using version control (GitHub, GitLab, etc.), use a private repository or only add your modded files to it (or create a fitting .gitignore file).
-
-❌ Do not use Dome Keeper source code and/or assets for anything other than creating Dome Keeper mods.
-
-❌ Do not distribute versions of Dome Keeper built for other platforms (homebrew, mobile, etc.)
-
-❌ Do not implement malware in your mods.
-
-
-***
-
 
 ## 🔧 Decompiling using GDRETools
 

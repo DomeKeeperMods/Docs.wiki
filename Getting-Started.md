@@ -8,7 +8,7 @@ Your creativity adds a vibrant dimension to Dome Keeper. By decompiling the game
 
 ❗ The distribution of Dome Keeper in its binary or decompiled forms, including the pck, is prohibited.
 
-❗ When using version control systems (like GitHub, GitLab, etc.), you are required to use a private repository or add only your modded files. Utilize an appropriate .gitignore file to assist with this.
+❗ When sharing your mods source code make sure to only include your modded files and not include original game files. Use a proper .gitignore file to assist with this.
 
 ❗ The Dome Keeper source code and/or assets are to be used exclusively for creating mods for Dome Keeper.
 

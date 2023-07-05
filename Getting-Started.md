@@ -2,7 +2,7 @@
 
 **Welcome, Mod Developer!**
 
-Your creativity adds a vibrant dimension to Dome Keeper. By decompiling the game and using it to develop a mod, you are agreeing to our Modding End User License Agreement (EULA) and the following guidelines. Let's cultivate a thriving and safe modding community together.
+Your creativity adds a vibrant dimension to Dome Keeper. By decompiling the game and using it to develop a mod, you are agreeing to our [Modding End User License Agreement (EULA)](https://github.com/DomeKeeperMods/Docs/tree/main/Dome%20Keeper%20UGC) and the following guidelines. Let's cultivate a thriving and safe modding community together.
 
 ⚠ **You are allowed to use the decompiled project for developing your mods if you accept the following rules** ⚠
 
@@ -18,7 +18,7 @@ Your creativity adds a vibrant dimension to Dome Keeper. By decompiling the game
 
 ❗ While we encourage creativity, remember that mods must not be commercialized or used for financial gain. However, you are allowed to accept donations for your time through platforms like Patreon, or through sponsorships.
 
-❗ If you do not want to aggree to our Modding End User License Agreement (EULA) or the guidelines above, decompiling or modding Dome Keeper is now allowed.
+❗ If you do not want to aggree to our [Modding End User License Agreement (EULA)](https://github.com/DomeKeeperMods/Docs/tree/main/Dome%20Keeper%20UGC) or the guidelines above, decompiling or modding Dome Keeper is now allowed.
 
 By adhering to these guidelines, we can ensure a respectful and enjoyable modding experience for all Dome Keeper fans.
 

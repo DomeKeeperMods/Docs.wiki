@@ -2,7 +2,7 @@ When you want to mod the base game, the first step should be to investigate the 
 
 ## Searching code
 A very powerful tool for finding the right code snippets is `Find in Files`.
-You can find this in the Script Editor (top center or `CTRL+F3`), `Search > Find in Files`.
+You can find this in the Script Editor (top center or `CTRL+F3`), `Search > Find in Files`. Alternatively, you can use `CTRL+Shift+F` to open the same `Find in Files` dialog.
 
 Let's search for `Drillbert` as this is what we want to mod.
 

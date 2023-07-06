@@ -21,12 +21,11 @@
 - Dome Keeper Systems
    - [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
    - [Common Mod Hooks](https://github.com/DomeKeeperMods/Docs/wiki/Common-Mod-Hooks)
-   - Upgrades and the Tech Tree
-   - Level, LevelStage, Map
-   - Palette
+   - [Upgrades and Tech Tree](https://github.com/DomeKeeperMods/Docs/wiki/Upgrades-and-Tech-Tree)
+   - [Palette Swap](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Swap)
    - [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
 - Dome Keeper Tools
-   - Palette Recolor
+   - [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)
 
 ### General
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices)

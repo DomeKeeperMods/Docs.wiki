@@ -33,6 +33,29 @@ domeHealthMeter:
 
 There are some key differences: first and most imporant, it has a `predecessors` property. This will tell Dome Keeper that this is not a top-level (or root) element and it will also define where it will be in a tech tree. In this case, the predecessors are all of the games domes.
 
+When the game is finished parsing a yaml file, it will have identified all of the top level elements and their descendants including their relations.
+
+**This will result in a structure that can be visualized like this:**
+
+```
+dome1 (Top Level / Root = "gadget")
+├─── domewavemeter
+|    ├─── domewavewarner
+|    |    └─── domewavepathtodome
+├─── domeHealthMeter
+|    └─── domesandrepair
+|         ├─── dome1health1
+|         |    └─── domeautorepair
+|         |    └─── dome1health2
+|         └─── dome1damageReduction1
+|              └─── dome1damageReduction2
+└─── domeResourceCounters
+     └─── domewavecount
+```
+This will result in the following tech tree:
+
+![wiki_techtree_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/c9af3dc9-20c6-42c2-97e2-0e89a668cb8e)
+
 It also has some more properties like `limit` which will control in which context this upgrade will appear or `cost`.
 
 All of these properties will give the game more information about how and what to display, where to put the element in the tech tree, if there are any new hud elements that should be added to the hud etc.
@@ -99,4 +122,57 @@ domesandrepairstrong:
   shadowing: domesandrepair
 ```
 
-## 
+## `propertyChange (Dictionary)`
+This dictionary defines which properties will change in `Data` when this element is acquired.
+
+The properties that are defined here can be properties that already exist or can be new properties.
+
+They can be set to a certain value using `=` or have a operation on the existing value (`+=`, `*=`, `-=`)
+
+### Hiding properties in the tech tree
+Properties in this list can be suffixed with a `/h` to hide them in the tech tree's visual representation.
+This is useful when you want a certain property to be initialized with a default value at the top-level element, but only want to show it on an upgrade that changes this property.
+
+**Examples:**
+```yaml
+keeper1:
+  propertyChanges:
+    - keeper1.drillStrength = 2
+    - keeper1.maxSpeed = 56
+    ...
+
+drill1:
+  propertyChanges: 
+    - keeper1.drillStrength += 4
+  predecessors: [keeper1]
+```
+
+## `repeatable (bool)`
+If an element has the property `repeatable` and is set to `true`, the upgrade can be purchased multiple times.
+
+**Example:**
+```yaml
+domesandrepair:
+  ...
+  repeatable: true
+```
+
+## repeatable (Dictionary)
+The `repeatable` property can also be used as a dictionary. In this case, the details of the Upgrades can be more granular per upgrade level of the element.
+
+There are some properties in this dictionary that are commonly used and can be parsed by the game:
+- `times` - How many times can the upgrade be purchased (eg. `times = 3`)
+- `cost.x` - Change of cost for each upgrade level (eg. `cost.iron += 3`)
+- `property.x` - Change other properties for each upgrade level (eg. `property.keeper1.drillStrength *= 2.2`)
+
+**Example:**
+```yaml
+drill4:
+  cost: iron=20
+  repeatable:
+    - cost.iron += 10
+    - property.keeper1.drillStrength *= 2.2
+  propertyChanges: 
+    - keeper1.drillStrength += 40
+  predecessors: [drill3]
+```

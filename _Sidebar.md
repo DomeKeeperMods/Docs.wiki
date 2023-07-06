@@ -21,7 +21,7 @@
 - Dome Keeper Systems
    - [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
    - [Common Mod Hooks](https://github.com/DomeKeeperMods/Docs/wiki/Common-Mod-Hooks)
-   - [Upgrades and Tech Tree](https://github.com/DomeKeeperMods/Docs/wiki/Upgrades-and-Tech-Tree)
+   - [Tech Tree and upgrades.yaml](https://github.com/DomeKeeperMods/Docs/wiki/Tech-Tree-and-upgrades.yaml)
    - [Palette Swap](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Swap)
    - [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
 - Dome Keeper Tools

@@ -10,6 +10,6 @@ To initialize a visual element in the Style singleton, use:
 ```GDScript
 Style.init($Node)
 ```
-$Node is a node reference, e.g. `$Sprite` or `self`. When a node is initialized using this function, it will also initialize all of it's children nodes recursively.
+$Node is a node reference, e.g. `$Sprite` or `self`. When a node is initialized using this function, it will also initialize **all of its children nodes recursively**.
 
 You will notice this function call is used extensively in Dome Keeper's code base.

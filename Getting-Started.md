@@ -18,7 +18,7 @@ Your creativity adds a vibrant and exciting dimension to Dome Keeper. By decompi
 
 ❗ While we encourage creativity, remember that mods must not be commercialized or used for financial gain. However, you are allowed to accept donations for your time through platforms like Patreon, or through sponsorships.
 
-❗ If you do not want to agree to our [Modding End User License Agreement (EULA)](https://github.com/DomeKeeperMods/Docs/tree/main/Dome%20Keeper%20UGC) or the guidelines above, decompiling or modding Dome Keeper is now allowed.
+❗ If you do not want to agree to our [Modding End User License Agreement (EULA)](https://github.com/DomeKeeperMods/Docs/tree/main/Dome%20Keeper%20UGC) or the guidelines above, decompiling or modding Dome Keeper is not allowed.
 
 By adhering to these guidelines, we can ensure a respectful and enjoyable modding experience for all Dome Keeper fans.
 

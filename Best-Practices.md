@@ -11,3 +11,5 @@ soon
 ## Extend before Overwrite
 
 ## Code conventions
+
+## Translations in Spreadsheet

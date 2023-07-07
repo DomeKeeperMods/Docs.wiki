@@ -1,17 +1,26 @@
-Testing your mod during development is something you want to do a lot of times.
+## Table of Contents
 
-## Switch to Dev mode
-In `Game.tscn` you will find different properties in the Inspector. One of them is `Dev Mode`:
+- [Switching to Dev Mode](#dev-mode)
+- [Utilizing the Cheat Menu](#cheat-menu)
+- [Exploring the Remote Tree](#remote-tree)
+- [Testing Your Mod Zip Locally](#local-testing)
+- [Testing Your Mod in Steam](#steam-testing)
+- [Additional Godot Debugging Tools](#debugging-tools)
+
+---
+
+For effective development and optimization of your mod, frequent testing is a must.
+
+# <a name="dev-mode"></a>Switching to Dev Mode
+
+In `Game.tscn`, you'll find a variety of properties in the Inspector. One such property is `Dev Mode`. 
 
 ![wiki_testing_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/fdb2d7fc-b145-4f16-87bd-a0e251641d4d)
 
-When this is checked, the game will run in Dev Mode, offering many options to debug and help with development of your mod.
-The game will automatically skip the intro sequence when the map has finished loading.
+Once activated, `Dev Mode` runs the game with many debugging options and development tools. This mode also bypasses the intro sequence once the map finishes loading.
 
-Looking into `Game.gd`'s `_ready()` function, you can also change a lot of startup defaults when in Dev Mode.
-There you can change things like the default keeper or which scene is loaded on startup.
+Within `Game.gd`'s `_ready()` function, you can adjust various startup defaults in `Dev Mode`, like the default keeper or the scene that loads on startup. Use these settings to streamline your testing process.
 
-Use this to make your testing easier and more efficient.
 ```GDScript
 func _ready():
 ...
@@ -24,32 +33,32 @@ func _ready():
 #     StageManager.startStage("stages/landing/landing", [startData])
 ```
 
-## Cheat Menu
+# <a name="cheat-menu"></a>Utilizing the Cheat Menu
 
-In Dev Mode, you can press `F1` during the game to open the cheat menu. This makes it much easier to add a gadget, start enemy waves, speed up mining etc.
+While in Dev Mode, pressing `F1` during gameplay opens the cheat menu, which makes it easier to add gadgets, initiate enemy waves, accelerate mining, etc.
 
 ![wiki_testing_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/0bec5c12-c046-4d58-868e-ae8efef1db4d)
 
-## Remote Tree
-The Godot Engine has a very useful functionality called the `Remote Tree`.
-By clicking on `Remote` (only available while the game is running), you can have a look into the real scene tree of the game.
+# <a name="remote-tree"></a>Exploring the Remote Tree
+
+The Godot Engine offers a helpful feature called the `Remote Tree`. By clicking on `Remote` while the game runs, you can view the game's real scene tree.
 
 ![wiki_testing_3](https://github.com/DomeKeeperMods/Docs/assets/9423774/e8957433-1ad9-4d56-bf9b-f07d69ccb6e8)
 
-Here you can see all the nodes that are currently in the game, including your mod. In the Inspector you can inspect all the real values or variables during runtime.
+The `Remote Tree` allows you to view all nodes currently in the game, including your mod. In the Inspector, you can examine all real values or variables during runtime.
 
-## Testing your Mod Zip locally
-By placing your mod's zip file into a folder called `mods` in your Godot project (`res://mods/`), you can test the mod in the zip file.
+# <a name="local-testing"></a>Testing Your Mod Zip Locally
 
-## Testing your Mod in Steam
-You can zip your mod, just like you would do before uploading it into the Steam Workshop and test it via Steam. To do so, browse to the Steam Workshop folder in your Steam folder:
+You can test the mod in the zip file by placing it into a folder named `mods` in your Godot project (`res://mods/`).
 
-`...\Steam\steamapps\workshop\content\1637320\` (1637320 is Dome Keepers steam game id)
+# <a name="steam-testing"></a>Testing Your Mod in Steam
 
-Here you can add a new folder with an unused name and place your [mods zip file](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#zips).
+Test your mod via Steam by zipping your mod and placing it in the Steam Workshop folder in your Steam directory:
 
-When starting the game now through Steam, your mod will appear in the list and you can test it in the live version of Dome Keeper.
+`...\Steam\steamapps\workshop\content\1637320\` (1637320 is Dome Keeper's Steam game id)
 
-## More Godot Debugging tools
-Godot comes with a lot of tools to debug your mod. From breakpoints, to a call stack, you can choose from a lot of options.
-To get a good overview, we recommend visiting the [official Godot Engine documentation](https://docs.godotengine.org/en/3.6/tutorials/scripting/debug/overview_of_debugging_tools.html).
+Here, create a new folder with an unused name and place your mod's [zip file](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#zips). Now, when launching the game via Steam, your mod will appear in the list, allowing you to test it in Dome Keeper's live version.
+
+# <a name="debugging-tools"></a>Additional Godot Debugging Tools
+
+Godot provides various tools for debugging your mod, from breakpoints to a call stack. To get an overview of these options, we recommend referring to the [official Godot Engine documentation](https://docs.godotengine.org/en/3.6/tutorials/scripting/debug/overview_of_debugging_tools.html).

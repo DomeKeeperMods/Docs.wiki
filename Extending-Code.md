@@ -5,6 +5,8 @@
 4. [First Test Run](#test)
 5. [Next Steps](#next)
 
+---
+
 # Introduction <a name="intro"></a>
 Once you know which script and which part of the script you want to modify, the next step is to create a new script in your mod to extend or modify the behavior of the vanilla script.
 

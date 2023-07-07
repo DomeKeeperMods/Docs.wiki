@@ -1,12 +1,12 @@
 ## Table of Contents
-1. [Introduction](#anchor-intro)
-2. [Legal Considerations](#anchor-legal)
-4. [Zipping Your Mod](#anchor-zip)
-5. [Preparing Images](#anchor-images)
-6. [Uploading Your Mod to Steam Workshop](#anchor-upload)
-7. [Editing Your Mod](#anchor-edit)
-8. [Updating Your Mod](#anchor-update)
-9. [Final Steps](#anchor-finalize)
+- [Introduction](#anchor-intro)
+- [Legal Considerations](#anchor-legal)
+- [Zipping Your Mod](#anchor-zip)
+- [Preparing Images](#anchor-images)
+- [Uploading Your Mod to Steam Workshop](#anchor-upload)
+- [Editing Your Mod](#anchor-edit)
+- [Updating Your Mod](#anchor-update)
+- [Final Steps](#anchor-finalize)
 
 <a name="anchor-intro"></a>
 # Introduction

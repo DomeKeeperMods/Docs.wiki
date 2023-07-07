@@ -1,20 +1,32 @@
-To bring your mod into the hands of players there are a couple of steps you have to follow.
+## Table of Contents
+1. [Introduction](#anchor-intro)
+2. [Legal Considerations](#anchor-legal)
+4. [Zipping Your Mod](#anchor-zip)
+5. [Preparing Images](#anchor-images)
+6. [Uploading Your Mod to Steam Workshop](#anchor-upload)
+7. [Editing Your Mod](#anchor-edit)
+8. [Updating Your Mod](#anchor-update)
+9. [Final Steps](#anchor-finalize)
 
-## Legal
-⚠️ Make sure to read the TOS/Mod Policy carefully before publishing mods. ⚠️
+<a name="anchor-intro"></a>
+# Introduction
+To ensure your mod is successfully delivered to players, there are several steps you need to complete. 
+
+<a name="anchor-legal"></a>
+# Legal Considerations
+⚠️ Be sure to thoroughly review the TOS/Mod Policy before publishing your mods.
 
 [You can find them here](https://github.com/DomeKeeperMods/Docs/wiki/Legal)
 
-## Code
-We already put those in the very beginning, but it's a good time to remind you again on how to handle the games code and assets.
+⚠️ Though we mentioned this at the outset, it's worth reminding you again about the correct handling of the game's code and assets.
 
-[Read about it here](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started#-rules)
+[You can read about it here](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started#-rules)
 
-## Zipping your mod
-Before we can upload the mod to the Steam Workshop, we have to create a zip file with its contents.
-There is a good guide on what belongs in the zip and in which structure over at the [Mod Loader docs](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#zips)
+<a name="anchor-zip"></a>
+# Zipping Your Mod
+Before uploading your mod to the Steam Workshop, it's essential to create a zip file containing its content. You'll find a comprehensive guide detailing what should be included in the zip file and its structure at the [Mod Loader docs](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#zips).
 
-The content of your zip file should look like this:
+The content of your zip file should resemble the following structure:
 ```
 Author-ModName-VersionNumber.zip
 ├───.import
@@ -23,73 +35,77 @@ Author-ModName-VersionNumber.zip
         ├───mod_main.gd
         └───manifest.json
 ```
-If you have more folders like `extensions`, `overwrites`, scripts or assets. They must also be included in the zip.
+If your mod includes additional folders like `extensions`, `overwrites`, scripts, or assets, ensure they're also incorporated in the zip.
 
-Also make sure that you only add files in `.import` that were **created by your mod**. That means that if you use images or sounds that are already in the vanilla game, you must NOT include those files in your mod.
+Please only include files in `.import` that your mod has **specifically created**. If you're using images or sounds already present in the base game, do NOT include these files in your mod.
 
-More about this can be read [here](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#import).
+You can find more information [here](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#import).
 
-In our example, we have **three new image files for our mod**:
+In our demonstration, we have **three new image files for our mod**:
 - drillbertsleepindicator_awake.png
 - drillbertsleepindicator_sleeping.png
 - drillbertsleepindicator_sleeping_zzz.png
 
-By searching the `.import` folder of the project by the prefix we used for those files, it's easy to find the three `.stex` files that we need to add to the `.import` folder in the zip file.
+By searching the project's `.import` folder using these files' prefixes, you can easily locate the three `.stex` files that need to be added to the `.import` folder in the zip file.
 
-If you want to have a look at how a finished zip file for a mod should look before upload, check out the zip files provided in the [releases section](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator/releases) of the example mod.
+If you'd like to see an example of a completed zip file for a mod before uploading, check out the zip files provided in the [releases section](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator/releases) of the example mod.
 
-## Preparing the images
-When uploading a Mod to Steam Workshop, you will need at least one image as the cover. This image should be a 512x512 pixel PNG file.
+<a name="anchor-images"></a>
+# Preparing Images
+When uploading a mod to the Steam Workshop, you'll need at least one image to serve as the cover. This image should be a 512x512 pixel PNG file.
 
-## Uploading the Mod zip to Steam Workshop.
-To upload your mod, you need to switch your game to the modding branch in your Steam Library.
+<a name="anchor-upload"></a>
+# Uploading Your Mod to Steam Workshop
+To upload your mod, switch your game to the modding branch in your Steam Library.
 
-Right Click on "Dome Keeper" in your Steam Library and select `Properties`.
-In the "Betas" section, select "modding" in the dropdown.
+Right-click on "Dome Keeper" in your Steam Library and select `Properties`.
+In the "Betas" section, select "modding" from the dropdown menu.
 
-Your game will need to change some files, this can take a couple of seconds.
+Your game will need to modify some files, which may take a few seconds.
 
-Next, you have to start your game and a new popup will come up:
+Next, start your game and a new popup will appear:
 
 ![wiki_upload_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/aad61414-ff62-4ed4-a635-db2ba369b650)
 
-Select "Launch Game Editor" and press "Play".
+Choose "Launch Game Editor" and press "Play".
 
 ![wiki_upload_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/d166f6a2-75de-436e-849b-ada64e83fd7e)
 
-The Mod Uploader will open and you need to:
-- Select the mods zip file
-- Select the mods preview image
-- Read and Accept the EULA
+The Mod Uploader will open. You need to:
+- Select the mod's zip file
+- Select the mod's preview image
+- Read and accept the EULA
 
-And finally, press Upload 🎉
+Finally, press Upload 🎉
 
-Your mod will upload to the Steam Workshop and after getting the message "Item successfully uploaded" in the mini console, you can close the Mod Uploader.
+Once you see the message "Item successfully uploaded" in the mini console, you can close the Mod Uploader.
 
-## Edit your Mod
-Before your mod will appear in the Workshop, you need to set it to visible.
+<a name="anchor-edit"></a>
+# Editing Your Mod
+Before your mod appears in the Workshop, you must set it to visible.
 
-To edit your Mod description, name and change the visibility, you need to visit the [Workshop page of Dome Keeper](https://steamcommunity.com/app/1637320/workshop/) and click on   "Your Files" > "Files you've posted".
+To edit your mod's description, name, and visibility settings, visit the [Workshop page of Dome Keeper](https://steamcommunity.com/app/1637320/workshop/) and click on "Your Files" > "Files you've posted".
 
 ![wiki_upload_3](https://github.com/DomeKeeperMods/Docs/assets/9423774/e340c9bb-821d-4f07-b710-c2104b83127a)
 
-You can edit your mods on the following page.
+You can make changes to your mods on the following page.
 
 ![wiki_upload_4](https://github.com/DomeKeeperMods/Docs/assets/9423774/6c1c04fb-0baa-4753-a4f0-c1cdd46c1b92)
 
-🚨 **Important:** To make your mod appear in public, you need to set this to public!
+🚨 **Important:** Set this to public to make your mod visible to the public!
 
-## Update your Mod
-To re-upload your zip, eg. if you want to update it, just follow the above steps and enter your **workshop item ID** in the Mod Uploader.
+<a name="anchor-update"></a>
+# Updating Your Mod
+To re-upload your zip file, for example, if you need to update it, follow the previous steps and enter your **workshop item ID** in the Mod Uploader.
 
-To find your item ID, visit the store page of your mod. The number after ?id= is your item ID.
-For our example, this is the URL:
+To locate your item ID, visit your mod's store page. The number following ?id= is your item ID.
+For instance, if this is the URL:
 `https://steamcommunity.com/sharedfiles/filedetails/?id=2996273695`
 The item ID would be:
 `2996273695`
 
-## Finalize
-After you finished uploading your mod, editing the title and description and setting it to public, we recommend giving your mod one last try.
-Press the `Subscribe` button, start the game and enjoy your mod!
+<a name="anchor-finalize"></a>
+# Final Steps
+After you've finished uploading your mod, editing the title and description, and setting it to public, we recommend you test your mod one last time. Click the `Subscribe` button, start the game, and enjoy your mod!
 
-And of course, let us know and [join the community](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)!
+And of course, we'd love to hear from you! [Join the community](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback) and let us know how it goes!

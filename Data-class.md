@@ -1,50 +1,77 @@
-`Data` is one of the most important systems in Dome Keeper.
+## Table of Contents
 
-## Summary
-The `Data` class / singleton acts as a core data handler, managing many game properties, including loading various elements, parsing YAML files, applying upgrades, and managing gadgets, listeners, and more.
+- [Overview of the Data System](#overview)
+- [Data Properties](#properties)
+- [Interacting with Properties](#interaction)
+    - [Retrieving Property Values](#retrieving)
+    - [Adding New Properties](#adding)
+    - [Changing Properties](#changing)
+- [Listening to Properties](#listening)
+    - [Adding a Listener](#adding-listener)
+    - [Removing a Listener](#removing-listener)
+- [Registering Elements](#registering)
+- [Parsing YAML files to Add or Update Upgrades and Properties](#parsing)
+    - [parseUpgradesYaml](#parseupgrades)
 
-One of the main functionalities of `Data` is to act as a variable storage and notification service.
-Any script can add and listen to any property stored in `Data` and will then receive notifications when properties change.
+---
 
-This setup makes it very easy to connect various game systems in a decoupled way.
+# <a name="overview"></a>Overview of the Data System
 
-# Properties
-Properties in Data are, simply put, variables that are saved in the `values` dictionary in `Data`. `Data` acts as layer between those variables and other systems and offers additional functionality and utility.
+The `Data` system is a pivotal part of Dome Keeper. Acting as a core data handler, the `Data` singleton manages a myriad of game properties. It oversees the loading of various elements, parsing YAML files, applying upgrades, managing gadgets, listeners, and more.
 
-**Properties follow a simple naming pattern:**
+The `Data` system primarily serves as a variable storage and notification service. Any script can add to and listen for changes in any property stored in `Data`, with notifications issued upon changes to properties. This configuration facilitates the easy interconnection of various game systems in a decoupled manner.
 
-`parentName.propertyName`
+# <a name="properties"></a>Data Properties
+
+Simply put, properties in `Data` are variables stored in the `values` dictionary within `Data`. `Data` acts as a layer between these variables and other systems, providing additional functionality and utility.
+
+**Properties follow a straightforward naming pattern:**
+
+`elementId.propertyName`
 
 **❗ Examples:**
 
 `dome.health`, `laser.dps` or `keeper1.drillStrength`
 
-💡 **Tip:** Even if some properties are written in camelCase, you should stick to lower case property names when writing code.
+It's **highly recommended** to read more about [properties here](https://github.com/DomeKeeperMods/Docs/wiki/Tech-Tree-and-upgrades.yaml#properties) to get a deeper understanding about the naming scheme.
 
-In the following sections, we introduce you to some of the most important ways of interacting with properties.
+💡 **Tip:** Even though some properties are written in camelCase, adhere to using lower case property names when writing code.
 
-## Getting Property values
-To get the current value of a property in `Data`, you can use the `Data.of(property:String)` method.
+In the following sections, we will explore some of the most significant methods of interacting with properties.
+
+# <a name="interaction"></a>Interacting with Properties
+
+## <a name="retrieving"></a>Retrieving Property Values
+
+To retrieve the current value of a property in `Data`, use the `Data.of(property:String)` method.
 
 **❗ Example:**
 
-`Data.of("dome.health")`
+```GDScript
+Data.of("dome.health")
+```
 
-If you are not sure if a property exists, you can also use `Data.ofOr(property:String, default)`. This will return the default parameter that you set if the property is not yet in `Data`.
+In case you're uncertain if a property exists, you can use `Data.ofOr(property:String, default)`. This will return the default parameter you set if the property isn't yet in `Data`.
 
 **❗ Example:**
 
-`Data.ofOr("multiplayer.releasedate", "soon")`
+```GDScript
+Data.ofOr("multiplayer.releasedate", "soon")
+```
 
-## Adding new Properties
-Properties can be added to `Data` using the `Data.apply(property:String, value)` method.
+## <a name="adding"></a>Adding New Properties
+
+To add properties to `Data`, employ the `Data.apply(property:String, value)` method.
 
 **❗ Examples:**
 
-`Data.apply("hydraLauncher.projectileDamage", 10)` or `Data.apply("domeKeeper.isAwesome", true)`
+```GDScript
+Data.apply("hydraLauncher.projectileDamage", 10)` or `Data.apply("domeKeeper.isAwesome", true)
+```
 
-## Changing Properties
-Properties can be changed using `Data.changeByInt(property:String, change)` for numerical values:
+## <a name="changing"></a>Changing Properties
+
+To change numerical property values, use `Data.changeByInt(property:String, change)`.
 
 **❗ Example:**
 
@@ -53,9 +80,10 @@ Properties can be changed using `Data.changeByInt(property:String, change)` for 
 Data.changeByInt("dome.health", -20)
 # dome.health: 80
 ```
-💡 **Tip:** This also works with `float` values
 
-Properties can also be changed using `Data.apply(property:String, value)`.
+💡 **Tip:** This method also works with `float` values.
+
+Alternatively, properties can be altered using `Data.apply(property:String, value)`.
 
 **❗ Example:**
 
@@ -65,10 +93,12 @@ Data.apply("dome.health", Data.of("dome.health")-20)
 # dome.health: 80
 ```
 
-# Listening to Properties
-The true power of `Data` comes with the property listeners. This will notify any listener about property changes.
+# <a name="listening"></a>Listening to Properties
 
-## Adding a listener
+The property listeners are what truly set `Data` apart. These listeners notify any listening script about property changes.
+
+## <a name="adding-listener"></a>Adding a Listener
+
 To listen to a property from a script, use `Data.listen(listener, property:String)`.
 
 **❗ Example:**
@@ -78,7 +108,7 @@ func _ready():
    Data.listen(self, "dome.health")
 ```
 
-Part of this "contract" is, to add a new `propertyChanged` function to the script that listens to `Data` property changes. You can find the boilerplate code above the `listen()` function in `Data`.
+As part of this interaction, a new `propertyChanged` function should be added to the script that listens to `Data` property changes. This function's boilerplate code can be found above the `listen()` function in `Data`.
 
 **❗ Example:**
 
@@ -92,11 +122,13 @@ func propertyChanged(property:String, oldValue, newValue):
             print("GitGud")
 ```
 
-## Removing a listener
-To stop listening to a certain property change, you can call `Data.unlisten(listener, property:String)`.
+## <a name="removing-listener"></a>Removing a Listener
 
-# Registering Elements
-`Data` also offers a set of functions to "register" new "things" to the game.
+To stop listening to a particular property change, you can invoke `Data.unlisten(listener, property:String)`.
+
+# <a name="registering"></a>Registering Elements
+
+`Data` provides several functions to "register" new elements to the game:
 
 - `registerDome(domeId:String)`
 - `registerKeeper(keeperId:String)`
@@ -106,30 +138,33 @@ To stop listening to a certain property change, you can call `Data.unlisten(list
 - `registerPet(petId:String)`
 - `registerSkin(keeperId:String, skinId:String)`
 
-Ideally use these to add you mod content to the game.
+These functions are particularly handy for adding mod content to the game.
 
 **❗ Example:**
 
-`Data.registerGameMode("Deathmatch")`
+```GDScript
+Data.registerGameMode("Deathmatch")
+```
 
-# Parse YAML files to Add/Update Upgrades and Properties
-`Data` has two functions that parse YAML files and add or update the games gadgets/upgrades.
-It's the same function that Dome Keeper uses to initially add all the upgrades and properties to the game.
+# <a name="parsing"></a>Parsing YAML files to Add or Update Upgrades and Properties
 
-This can also be used to change properties via a YAML file or to add your own things to the game.
+`Data` includes two functions that parse YAML files and either add or update the game's gadgets/upgrades. These are the same functions that Dome Keeper uses initially to add all the upgrades and properties to the game.
 
-Most commonly, `parseUpgradesYaml` will be used by mods.
+You can leverage these functions to modify properties via a YAML file or to add your own elements to the game.
 
-## parseUpgradesYaml
-Using `Data.parseUpgradesYaml(upgradesPath:String)`, you can parse a `.yaml` file that has a similar format to the original `upgrades.yaml`.
+The `parseUpgradesYaml` function is most commonly used by mods.
 
-🚨 **Important:** these yaml parsing functions do NOT support the complete yaml syntax! Make sure to look into the original `upgrades.yaml` file to see what can be used and what can't!
+## <a name="parseupgrades"></a>parseUpgradesYaml
+
+By using `Data.parseUpgradesYaml(upgradesPath:String)`, you can parse a `.yaml` file that has a similar format to the original `upgrades.yaml`.
+
+🚨 **Important:** These yaml parsing functions do NOT support the complete yaml syntax! Ensure you examine the original `upgrades.yaml` file to understand what can and cannot be used.
 
 **❗ Example:**
 
-Have a look in the `upgrades.yaml` in the [Hydra Launcher mod](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/yaml/upgrades.yaml) to understand how new properties and upgrades are defined.
+Review the `upgrades.yaml` file in the [Hydra Launcher mod](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/yaml/upgrades.yaml) to comprehend how new properties and upgrades are defined.
 
-This file is then parsed in the mod's `modInit()` function:
+This file is parsed in the mod's `modInit()` function as follows:
 `Data.parseUpgradesYaml("path/to/upgrades.yaml")`
 
-`Data` then parses the new gadget, it's upgrades and the properties and sets everything up.
+`Data` then parses the new gadget, its upgrades, and the properties, setting everything up accordingly.

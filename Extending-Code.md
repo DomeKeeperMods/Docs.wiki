@@ -1,27 +1,36 @@
-Knowing which script and which part of the script we want to modify, we can create a new script in our mod to extend or modify the behaviour of a vanilla script.
+# Modding Guide: Extending the Vanilla Script
 
-## Adding a new Script
-Our first step will be to create a new script. We recommend mirroring the original project folder structure when doing so. This is technically not neccessary, but it's good practice and will make working on more complicated mods much more easy!.
+## Table of Contents
+1. [Introduction](#intro)
+2. [Adding a New Script](#add-script)
+3. [Extending the Vanilla Script](#extend-script)
+4. [First Test Run](#test)
+5. [Next Steps](#next)
 
-Let's create the new script and the neccessary folders. First we need to add the `extensions > content > gadgets > drillbot` folders.
+## Introduction <a name="intro"></a>
+Once you know which script and which part of the script you want to modify, the next step is to create a new script in your mod to extend or modify the behavior of the vanilla script.
+
+## Adding a New Script <a name="add-script"></a>
+The initial step involves creating a new script. We recommend replicating the original project's folder structure when doing so. While not technically necessary, it's good practice and makes working on more complicated mods much easier.
+
+Let's create the new script and the necessary folders. We first need to add the `extensions > content > gadgets > drillbot` folders.
 
 ![wiki_extending_code_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/d98716d5-cbcc-4993-97e5-de5499cc5621)
 
-After this, right click on the `drillbot` folder and click `New Script`. Let's call this script `Drillbot.gd`.
+After this, right-click on the `drillbot` folder and click `New Script`. Let's name this script `Drillbot.gd`.
 
-## Extending the vanilla script
+## Extending the Vanilla Script <a name="extend-script"></a>
 This script will **extend** the vanilla `Drillbot.gd` script.
 
-To tell Godot that this should happen, the **first line** in our new **modded** `Drillbot.gd` needs to look like this:
+To instruct Godot that this extension should occur, the **first line** in our new **modded** `Drillbot.gd` should read as follows:
 ```GDscript
 extends "res://content/gadgets/drillbot/Drillbot.gd"
 ```
-
-To find the path to the vanilla script, just search for it in the File System, right click and select `Copy Path`:
+You can find the path to the vanilla script by searching for it in the File System, right-clicking, and selecting `Copy Path`:
 
 ![wiki_extending_code_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/65a6431e-4473-4c60-92be-2c93cccb5168)
 
-To add functionality to our script, we need to *overwrite* the functions that are relevant for our mod, `goToSleep()` and `wakeUp()`:
+To add functionality to our script, we need to *overwrite* the `goToSleep()` and `wakeUp()` functions, which are relevant to our mod:
 
 ```GDscript
 extends "res://content/gadgets/drillbot/Drillbot.gd"
@@ -33,8 +42,8 @@ func wakeUp():
 	print("Good morning Drillbert!")
 ```
 
-Before we can do a first test in the game, we need to tell ModLoader that we have a file that needs to be extended.
-To do this, we need to change some code in our `mod_main.gd`:
+Before we can test it in the game, we need to inform ModLoader that we have a file requiring extension. We can accomplish this by modifying some code in our `mod_main.gd`:
+
 ```GDscript
 extends Node
 
@@ -53,13 +62,13 @@ func _init(modLoader = ModLoader):
 	ModLoaderMod.install_script_extension(ext_dir + "content/gadgets/drillbot/Drillbot.gd")
 ```
 
-## First test run
-💡 **Tip:** It will save you a lot of time testing your mod in Dev Mode, [read more about it here](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod).
+## First Test Run <a name="test"></a>
+💡 **Tip:** Testing your mod in Dev Mode will save you a lot of time. [Read more about it here](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod).
 
-When we test it in the game now, it will print the command in the bottom center `Output` tab whenever Drillbert goes to sleep.
-But you will also notice that Drillbert will not really go to sleep. This is because we **overwritten** the original functions from the vanilla script.
+Upon testing it in the game, the command will print in the bottom center `Output` tab whenever Drillbert goes to sleep. But you'll also notice that Drillbert doesn't actually go to sleep because we **overwrote** the original functions from the vanilla script.
 
-To still execute the original code from the extended script, we have to call the original methods. To do this, add a call to the original methods with a prefixed dot.
+To execute the original code from the extended script, we need to call the original methods. To do this, add a super call to the original methods with a prefixed dot.
+
 ```GDScript
 func goToSleep():
 	.goToSleep()
@@ -70,6 +79,7 @@ func wakeUp():
 	print("Good morning Drillbert!")
 ```
 
-Now, the original methods will be called by the game, following our new code! Great! Now we have everything setup to add a new Hud Element.
+Now, the original methods will be invoked by the game, following our new code. Excellent! We're all set to add a new HUD element.
 
-**✨ Next Step: [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)**
+## Next Step <a name="next"></a>
+✨ With your mod all set up, proceed to the [next step: Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements).

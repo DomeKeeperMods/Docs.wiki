@@ -1,14 +1,14 @@
 ## Table of Contents
-1. [Introduction](#introduction)
-2. [Creating a New HUD Element](#creating-hud)
-3. [Adding the HUD Element to the Game](#adding-hud)
-4. [Connecting the HUD Element](#connecting-hud)
+- [Introduction](#introduction)
+- [Creating a New HUD Element](#creating-hud)
+- [Adding the HUD Element to the Game](#adding-hud)
+- [Connecting the HUD Element](#connecting-hud)
    - [Adding a New Data Property](#adding-data)
    - [Listening to Data Changes](#listening-data)
-5. [Supporting Game Loading](#supporting-loading)
-6. [Showing HUD Element Only When Drillbert Is Available](#showing-drillbert)
-7. [Making It Work with Drilliam](#working-drilliam)
-8. [Next Step](#next)
+- [Supporting Game Loading](#supporting-loading)
+- [Showing HUD Element Only When Drillbert Is Available](#showing-drillbert)
+- [Making It Work with Drilliam](#working-drilliam)
+- [Next Step](#next)
 
 <a name="introduction"></a>
 # Introduction

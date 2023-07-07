@@ -1,4 +1,4 @@
-# Table of Contents
+## Table of Contents
 1. [Introduction](#intro)
 2. [Understanding Godot Engine & GDScript](#godot)
 3. [Working with GDScript Mod Loader](#gdscript)

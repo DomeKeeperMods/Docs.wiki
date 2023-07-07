@@ -1,12 +1,18 @@
-## Overwriting Resources
-Any resource can be *overwritten* in Godot using the engine's function `take_over_path` ([official docs](https://docs.godotengine.org/en/stable/classes/class_resource.html#class-resource-method-take-over-path)).
+## Table of Contents
 
-This is a very useful function to use in your mod.
+- [Overwriting Resources](#overwriting-resources)
+- [Potential Pitfalls](#potential-pitfalls)
+- [Ideal Use Cases](#use-cases)
 
-A good way of handling this is by placing a file with the file name `overwrites.gd` in the top level folder of your mod.
-The Mod Loader will then run the `_init()` function of this file on start up.
+---
 
-Here is an example:
+# <a name="overwriting-resources"></a>Overwriting Resources
+
+In Godot, any resource can be *overwritten* using the `take_over_path` function, which is documented in the [official docs](https://docs.godotengine.org/en/stable/classes/class_resource.html#class-resource-method-take-over-path). This function is incredibly useful when creating mods.
+
+An effective method for managing this function involves creating a file named `overwrites.gd` in the top-level folder of your mod. The Mod Loader will then execute the `_init()` function of this file upon startup.
+
+Consider the following example:
 
 ```GDScript
 func _init():
@@ -14,17 +20,20 @@ func _init():
 	overwrite.take_over_path("res://content/icons/hydralauncher.png")
 ```
 
-In this example we will take the `hydralauncher.png` and *virtually copy* it to `res://content/icons` allowing Dome Keeper to automatically find the icon for this mod's tech tree.
+In this example, `hydralauncher.png` is *virtually copied* to `res://content/icons`, which enables Dome Keeper to automatically find the icon for this mod's tech tree.
 
-You can read more about this in the Mod Loader [docs about overwrites](https://github.com/GodotModding/godot-mod-loader/wiki/Overwriting-Game-Resources) or look inside the [Hydra Launcher mod `overwrites.gd`](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/overwrites.gd).
+Additional information on this topic can be found in the Mod Loader's [documentation about overwrites](https://github.com/GodotModding/godot-mod-loader/wiki/Overwriting-Game-Resources). You can also refer to the [Hydra Launcher mod's `overwrites.gd`](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/overwrites.gd).
 
-**⚠ You should be aware of one thing:**
+# <a name="potential-pitfalls"></a>Potential Pitfalls
 
-Overwriting resource paths of already existing game resources can make it very hard for other mods to work.
-If your mod overwrites important scripts like `StageManager.gd` or `LevelStage.gd` it is very likely that other mods break.
+**⚠ Caution:**
 
-Please keep this in mind and [extend before overwrite](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices#extend-before-overwrite).
+Overwriting the resource paths of existing game resources can cause complications for other mods. If your mod overwrites essential scripts such as `StageManager.gd` or `LevelStage.gd`, it could potentially disrupt other mods.
 
-There are some use cases where taking over paths can be extremely useful like the mentioned icons.
+Please bear this in mind and adhere to the best practice of [extending before overwriting](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices#extend-before-overwrite).
 
-There are some cases where Dome Keeper *assumes* files with a certain name convention in a certain folder (like eg. icons). In this case, using `overwrites.gd` is the perfect solution.
+# <a name="use-cases"></a>Ideal Use Cases
+
+There are scenarios where taking over paths can be incredibly beneficial, such as with icons.
+
+Dome Keeper may *presume* files with a certain naming convention are in a specific folder (like, for example, icons). In such situations, using `overwrites.gd` serves as an excellent solution.

@@ -96,5 +96,5 @@ After setting up the directory and the two files, you can now test your new mod 
 
 ![wiki_first_mod_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/9c8d5e6f-97b8-4228-8e55-5289e34f6416)
 
-# Next Step <a name="next"></a>
+## Next Step <a name="next"></a>
 **✨ Once you have successfully tested your mod, proceed to the [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation) section for further development.**

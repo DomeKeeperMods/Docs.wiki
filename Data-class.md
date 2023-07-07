@@ -66,7 +66,10 @@ To add properties to `Data`, employ the `Data.apply(property:String, value)` met
 **❗ Examples:**
 
 ```GDScript
-Data.apply("hydraLauncher.projectileDamage", 10)` or `Data.apply("domeKeeper.isAwesome", true)
+Data.apply("hydraLauncher.projectileDamage", 10)
+```
+```GDScript
+Data.apply("domeKeeper.isAwesome", true)
 ```
 
 ## <a name="changing"></a>Changing Properties

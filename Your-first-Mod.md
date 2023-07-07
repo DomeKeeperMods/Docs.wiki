@@ -10,6 +10,8 @@
 6. [Testing the Mod](#testing)
 7. [Next Step](#next)
 
+---
+
 # Introduction <a name="intro"></a>
 In this guide, we're going to explore the process of setting up a project for modding. Specifically, we're adding a "**Drillbert Sleep Indicator**" to the game's user interface after [decompiling and importing Dome Keeper](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started) into the Godot Engine. For a glimpse of the finished mod, you can find it [here](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator).
 

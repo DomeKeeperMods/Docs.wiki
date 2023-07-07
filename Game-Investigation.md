@@ -1,43 +1,53 @@
-When you want to mod the base game, the first step should be to investigate the vanilla game for a good place to "hook" into.
+# Modding Guide: Investigating the Game
 
-## Searching code
-A very powerful tool for finding the right code snippets is `Find in Files`.
-You can find this in the Script Editor (top center or `CTRL+F3`), `Search > Find in Files`. Alternatively, you can use `CTRL+Shift+F` to open the same `Find in Files` dialog.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Searching Code](#searching-code)
+3. [Searching in the File System](#searching-in-the-file-system)
+4. [Finding a Good Hook](#finding-a-good-hook)
+5. [Conclusion](#conclusion)
+6. [Next Steps](#next-steps)
 
-Let's search for `Drillbert` as this is what we want to mod.
+## Introduction
+If you want to mod the base game, the first step typically involves investigating the vanilla game to find a suitable place to "hook" into. This guide will take you through the necessary steps.
+
+## Searching Code
+
+A powerful tool for identifying the right code snippets is `Find in Files`. You can access this in the Script Editor (top center or `CTRL+F3`), `Search > Find in Files`. Alternatively, `CTRL+Shift+F` will open the same `Find in Files` dialog.
+
+To illustrate, let's search for `Drillbert`, which is the aspect we want to mod.
 
 ![wiki_investigate_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/f4f2a5f8-529f-4d97-aa26-44dd10ee9a22)
 
-The results of the search are presented in the bottom center of the Godot Engine.
+The search results are displayed in the bottom center of the Godot Engine.
 
-💡 **Tip:** You can click on results to jump to this code.
+💡 **Tip:** Click on results to navigate directly to the corresponding code.
 
-In the list of results, one entry is the script we are looking for: `Drillbot.gd`
+Among the results, the script we need is `Drillbot.gd`.
 
 ## Searching in the File System
-An alternative way of finding certain Dome Keeper content is using the File System tab.
-The Dome Keeper project is structured in a way that makes it relatively easy to find certain content you may want to mod.
 
-in the `res://content` folder you will find different content categories. In our case we are looking for the **Gadget** : **Drillbert**.
+As an alternative to the above, you can also find specific Dome Keeper content using the File System tab. The Dome Keeper project has a logical structure that makes it relatively easy to locate the content you want to mod.
+
+In the `res://content` folder, you will find different content categories. In this case, we're looking for the **Gadget** : **Drillbert**.
 
 ![wiki_investigate_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/45131015-9f45-4480-ad8a-42dee77d0d03)
 
-We *almost* got a hit. `drillbert` is called `drillbot` in the projects folder structure!
+Close, but not quite. It turns out `drillbert` is called `drillbot` in the project's folder structure!
 
-🦖 **Fun Fact:** *Drillbert was planned to be a drilling robot (Drillbot). Anne had the idea to make it a living being as it would be more sympathic. Renè's and Anne's kid was in a dinosaur phase at that moment. So Drillbot became Drillbert, a dinosaur-like being that loves to drill.*
+🦖 **Fun Fact:** Drillbert was originally intended to be a drilling robot (Drillbot). But the concept changed to make it a living creature - a move inspired by Anne's and Renè's child being in a dinosaur phase. So, Drillbot evolved into Drillbert, a dinosaur-like creature with a love for drilling.
 
-💡 **Tip:** You can also search in the File System tab for keywords that you are looking for.
+💡 **Tip:** Use the File System tab's search function to look for specific keywords.
 
-## Finding a good hook
-It's very common that a mod needs to "hook" into already existing code. It could be that you want to know when certain things happen, wait for changes or display already existing data.
+## Finding a Good Hook
 
-Dome Keeper has some very specific systems that are driving a lot of the game's logic. You can find more information about them in the Dome Keeper Systems part of the wiki.
+A typical modding requirement is the need to "hook" into existing code. You might need to monitor when certain events occur, track changes, or access existing data.
 
-So, back to our Drillbert mod.
-In the `drillbot` folder, we need to open the `Drillbot.gd` and look for a good place to hook our mod into. Let's open the script and investigate further.
-A good way to find what we need is to search the script for certain keywords. Press `CTRL+F` or `Search > Find` and enter `sleep`.
+Dome Keeper has some distinct systems that drive much of the game's logic. You can find more about them in the Dome Keeper Systems section of the wiki.
 
-Parsing through the resulting lines, we can quickly find the jackpot: A method named `goToSleep`.
+Returning to our Drillbert mod: in the `drillbot` folder, we need to open the `Drillbot.gd` file and find a suitable place to hook our mod into. Let's open the script and investigate. One way to identify what we need is to search the script for certain keywords. Press `CTRL+F` or `Search > Find` and enter `sleep`.
+
+From the resulting lines, we quickly locate a jackpot: a method named `goToSleep`.
 ```GDscript
 func goToSleep():
 	setState(State.SLEEPING)
@@ -46,11 +56,11 @@ func goToSleep():
 	remainingSleepTime = Data.of("drillbot.sleeptime") * GameWorld.getTimeBetweenWaves()
 ```
 
-In here, Drillbert is set into the sleep state and it would be the perfect place for our mod to get this information.
-
+Here, Drillbert transitions to the sleep state, making this an ideal place for our mod to get the information it needs.
 
 ## Conclusion
-There are different ways of looking through the games code and assets to find what you need.
-It's often the first step of working on a mod and also the part of the work that takes a lot of time.
 
-**✨ Next Step: [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)**
+Various methods exist to sift through the game's code and assets to find what you need. This step is often the first in the modding process and can be the most time-consuming.
+
+## Next Steps
+Now that you've found a place to hook your mod, proceed to the [next step: Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code).

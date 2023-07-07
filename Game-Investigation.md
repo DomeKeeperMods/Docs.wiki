@@ -1,10 +1,10 @@
 ## Table of Contents
-1. [Introduction](#introduction)
-2. [Searching Code](#searching-code)
-3. [Searching in the File System](#searching-files)
-4. [Finding a Good Hook](#find-hook)
-5. [Conclusion](#conclusion)
-6. [Next Step](#next-step)
+- [Introduction](#introduction)
+- [Searching Code](#searching-code)
+- [Searching in the File System](#searching-files)
+- [Finding a Good Hook](#find-hook)
+- [Conclusion](#conclusion)
+- [Next Step](#next-step)
 
 ---
 

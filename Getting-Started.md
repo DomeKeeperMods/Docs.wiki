@@ -1,4 +1,4 @@
-## Modding Intro and Rules
+# Modding Intro and Rules
 
 **Welcome, Mod Developer!**
 
@@ -27,14 +27,14 @@ Thank you, and happy modding!
 
 ***
 
-## Prerequisites
+# Prerequisites
 To start modding, ensure you have:
 - Dome Keeper on Steam.
 - Downloaded [GodotSteam 3.5.1](https://github.com/CoaguCo-Industries/GodotSteam/releases/tag/g351-s155-gs3184).
 - Downloaded the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp/releases) from their GitHub repo's releases section.
 - Read the [Guide for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players) for understanding how mods are used.
 
-## 🔧 Decompiling using GDRETools
+# 🔧 Decompiling using GDRETools
 
 The initial step is to decompile the game using [GDRETools](https://github.com/bruvzg/gdsdecomp/releases).
 1. Launch **GDRETools**
@@ -49,11 +49,11 @@ The initial step is to decompile the game using [GDRETools](https://github.com/b
 
 5. Once a longer loading bar concludes, the decompilation process is finished. You can now close GDRETools and the final report.
 
-## Opening the Project in Godot
+# Opening the Project in Godot
 
 Post-decompilation, initiate the Godot Engine and import the decompiled game to commence mod development.
 
-### Godot Engine and GodotSteam
+## Godot Engine and GodotSteam
 **🚨 Important:** Dome Keeper is developed using [GodotSteam](https://godotsteam.com/), a forked version of the Godot Engine with Steam API support. The standard Godot Engine lacks the tools necessary for Steam interfacing. If you attempt to run the game from the standard Godot Engine build, it will result in an error message.
 
 To open your newly decompiled project, launch GodotSteam and click `Import`. 
@@ -66,7 +66,7 @@ Subsequently, locate the `project.godot` file in the destination folder where yo
 
 The project will now launch, though **this may take some time initially**.
 
-## Starting the Game
+# Starting the Game
 
 Once the project is open in Godot, you can run the project at any time by clicking the arrow located in the top right corner.
 
@@ -74,7 +74,7 @@ Once the project is open in Godot, you can run the project at any time by clicki
 
 Alternatively, you can press `F5` to run the project.
 
-## Translation Server fix
+# Translation Server fix
 
 Post-decompilation, the project's translation files may experience issues, which could lead to console errors or display text abnormalities in the game.
 
@@ -90,4 +90,6 @@ Open the scene by double-clicking it and initiate it by clicking the Play Scene 
 
 After a brief moment, the operation should complete, and the translations will be fixed.
 
-**✨ Next Step: [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)**
+## Next Step
+
+**✨ [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)**

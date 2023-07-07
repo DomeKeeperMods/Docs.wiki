@@ -1,23 +1,21 @@
 ## Modding your Game
 Modding your game can add new content to it or enhance your experience!
 
-We definitely recommend checking out some of the fantastic mods from our community!
+Delve into our community's fantastic mods, designed to enrich your gameplay and introduce new, exciting content.
 
 ## Where to get mods
-You can download mods directly from the [Steam Workshop](https://steamcommunity.com/app/1637320/workshop/).
+You can conveniently download mods directly from the [Steam Workshop](https://steamcommunity.com/app/1637320/workshop/). Furthermore, within the game's main menu, you can configure various mod profiles and manage (enable or disable) your downloaded mods with ease.
 
-You can set up different mod profiles and enable and disable your downloaded mods in the game's main menu.
+## Mod Compatibility Across Platforms
+Currently, we only offer mod support exclusively on the Steam platform.
 
-## Can I use mods on other platforms than Steam?
-At the moment we only support Mods on Steam.
-
-## Can I compete in the leaderboards with mods?
-Using mods will disable the Prestige leaderboards to keep things fair. You will get a warning about this when trying to play Prestige mode using mods.
+## Can I Use Mods and Still Compete on the Leaderboards?
+To maintain fairness, the use of mods will automatically disable the Prestige leaderboards. A warning will appear when you attempt to play Prestige mode with mods activated.
 
 ## Where to get support for mods
-The `#modding` channel on the [official Bippinbits Discord server](https://discord.gg/AxYpX7AaFP) is your best way of connecting with the broader Dome Keeper modding community. Alternatively, more direct routes to a mod's developer(s) are open via a mod's Steam Workshop page. When reporting bugs in the `#bugs` Discord channel, please make sure to uninstall all mods first.
+To connect with the expansive Dome Keeper modding community, visit the `#modding channel` on our [official Bippinbits Discord server](https://discord.gg/AxYpX7AaFP). Alternatively, for more direct communication with a mod's developer(s), you can reach out via a mod's Steam Workshop page. When reporting bugs in the `#bugs` Discord channel, ensure that you have first uninstalled all mods.
 
-Should a mod cause bugs, contact the mod developer(s). If the mod is listed on our [Dome Keeper Mods](https://github.com/DomeKeeperMods) page, you can also see if there is a Repository link available and report the bug in their `Issues` section.
+In the event of mod-induced bugs, please contact the respective mod developer(s). If the troubled mod is listed on our [Dome Keeper Mods](https://github.com/DomeKeeperMods) page, you can find a Repository link (if available) and report the bug in their `Issues` section.
 
 ## Risks of modding your game
- The modifications (mods) available for the Dome Keeper game are sourced from third-party developers and are not directly provided by the creators of Dome Keeper. It is highly recommended to exclusively download mods from the Steam Workshop. It is important to note that mods have not undergone official certification, and therefore, there is a possibility that a mod may contain malicious content. We strongly advise users to exercise caution and carefully evaluate any new mods before installation.
+Modifications (mods) for the Dome Keeper game are developed by third parties, and are not provided directly by the Dome Keeper creators. We strongly recommend only downloading mods from the Steam Workshop. Please be aware that mods do not undergo official certification and, as a result, there is a chance that a mod could contain malicious content. It is essential that you exercise caution and thoroughly vet all new mods prior to installation.

@@ -1,9 +1,9 @@
 ## Table of Contents
-1. [Introduction](#intro)
-2. [Adding a New Script](#add-script)
-3. [Extending the Vanilla Script](#extend-script)
-4. [First Test Run](#test)
-5. [Next Steps](#next)
+- [Introduction](#intro)
+- [Adding a New Script](#add-script)
+- [Extending the Vanilla Script](#extend-script)
+- [First Test Run](#test)
+- [Next Steps](#next)
 
 ---
 

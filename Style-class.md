@@ -34,5 +34,5 @@ In this instance, $Node refers to a node, e.g., `$Sprite` or `self`. When a node
 
 You will find this function call used extensively throughout the Dome Keeper's code base.
 
-## Prevent unwanted styling
+## Prevent Unwanted Styling
 If you want specific nodes to be omitted from getting styled recursively, the easiest way is to add them to a group _unstyled_. This way they will be skipped even if Style.init() is called on them.

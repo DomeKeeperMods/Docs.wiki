@@ -1,14 +1,14 @@
 ## Table of Contents
-1. [Introduction](#intro)
-2. [Understanding Godot Engine & GDScript](#godot)
-3. [Working with GDScript Mod Loader](#gdscript)
-4. [Enabling Mods in the Local Project](#enabling)
-5. [Creating a New Mod](#creating)
+- [Introduction](#intro)
+- [Understanding Godot Engine & GDScript](#godot)
+- [Working with GDScript Mod Loader](#gdscript)
+- [Enabling Mods in the Local Project](#enabling)
+- [Creating a New Mod](#creating)
    - [Mod Structure](#structure)
    - [manifest.json](#manifest)
    - [mod_main.gd](#mod_main)
-6. [Testing the Mod](#testing)
-7. [Next Step](#next)
+- [Testing the Mod](#testing)
+- [Next Step](#next)
 
 ---
 

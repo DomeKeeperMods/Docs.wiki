@@ -1,11 +1,14 @@
 ## Table of Contents
 
+- [Introduction](#intro)
 - [Preparing a Translations.csv File](#preparing-csv)
 - [Adding Text Translations](#text-translations)
 - [Integrating Your Mod's Translations into the Game](#integrating-translations)
 - [Utilizing Translations](#utilizing-translations)
 
 ---
+
+# <a name="intro"></a>Introduction
 
 ModLoader provides an API function for adding custom translations to your mod. If your mod contains any text content, we strongly advise adding a translation file.
 

@@ -5,28 +5,29 @@
 ## For Players
 - [Modding for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players)
 ## For Developers
+### [▶ Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
 ### Beginners
-- [Getting Started (decompiling)](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started)
 - [Your first Mod](https://github.com/DomeKeeperMods/Docs/wiki/Your-first-Mod)
-   - [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)
-   - [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)
-   - [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)
-   - [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)
-### Advanced
+- [Game Investigation](https://github.com/DomeKeeperMods/Docs/wiki/Game-Investigation)
+- [Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code)
+- [Adding HUD Elements](https://github.com/DomeKeeperMods/Docs/wiki/Adding-HUD-Elements)
+- [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)
+
+### Intermediate
 - [Testing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod)
 - [Translations](https://github.com/DomeKeeperMods/Docs/wiki/Translations)
 - [Overwriting Resources](https://github.com/DomeKeeperMods/Docs/wiki/Overwriting-Resources)
 
-### Deep Dive
-- Dome Keeper Systems
-   - [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
-   - [Common Mod Hooks](https://github.com/DomeKeeperMods/Docs/wiki/Common-Mod-Hooks)
-   - [Tech Tree and upgrades.yaml](https://github.com/DomeKeeperMods/Docs/wiki/Tech-Tree-and-upgrades.yaml)
-   - [Style class](https://github.com/DomeKeeperMods/Docs/wiki/Style-class)
-   - [Palette Swap](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Swap)
-   - [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
-- Dome Keeper Tools
-   - [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)
+### Advanced
+- [Data](https://github.com/DomeKeeperMods/Docs/wiki/Data-class)
+- [Common Mod Hooks](https://github.com/DomeKeeperMods/Docs/wiki/Common-Mod-Hooks)
+- [Tech Tree and upgrades.yaml](https://github.com/DomeKeeperMods/Docs/wiki/Tech-Tree-and-upgrades.yaml)
+- [Style class](https://github.com/DomeKeeperMods/Docs/wiki/Style-class)
+- [Palette Swap](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Swap)
+- [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
+
+### Dome Keeper Tools
+- [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)
 
 ### General
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices)
@@ -34,7 +35,7 @@
 - [Legal](https://github.com/DomeKeeperMods/Docs/wiki/Legal)
 
 
-### Join our Discord
+## Community
 <a href="https://discord.gg/AxYpX7AaFP" target="_blank"><img src="img/discord-logo.png" alt="drawing" width="60%"/></a>
 
 ![Discord Shield](https://discordapp.com/api/guilds/788519597556891678/widget.png?style=shield)

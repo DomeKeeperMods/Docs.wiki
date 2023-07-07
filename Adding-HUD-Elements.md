@@ -1,19 +1,35 @@
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Creating a New HUD Element](#creating-hud)
+3. [Adding the HUD Element to the Game](#adding-hud)
+4. [Connecting the HUD Element](#connecting-hud)
+   - [Adding a New Data Property](#adding-data)
+   - [Listening to Data Changes](#listening-data)
+5. [Supporting Game Loading](#supporting-loading)
+6. [Showing HUD Element Only When Drillbert Is Available](#showing-drillbert)
+7. [Making It Work with Drilliam](#working-drilliam)
+8. [Next Step](#next)
+
+<a name="introduction"></a>
+# Introduction
 In this part, we will learn how to add HUD elements and how to interact with the `Data` system of Dome Keeper.
 
-## Creating a new HUD element
+<a name="creating-hud"></a>
+# Creating a New HUD Element
 When planning to add a new HUD element, it's recommended to check out how the original HUD elements work.
 
 💡 **Tip:** As always when creating new mod content, it's best to look into the content that is already in the game. You can find some of the HUD elements in `res://content/hud`.
 
-For this tutorial we won't go into too much detail on how Godot's UI system works or how the new HUD scene is created. If you are interested in a deep dive into nodes of the `Control` class, make sure to check out the [official documentation](https://docs.godotengine.org/en/3.6/tutorials/ui/index.html).
+For this tutorial, we won't go into too much detail on how Godot's UI system works or how the new HUD scene is created. If you are interested in a deep dive into nodes of the `Control` class, make sure to check out the [official documentation](https://docs.godotengine.org/en/3.6/tutorials/ui/index.html).
 
-🚨 **If this is a bit too much for you**, feel free to copy the `content/hud/DrillbertSleepingIndicator.tscn` scene/file from the [Example Mod](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator) to your first mod.
+🚨 **If this seems a bit overwhelming**, feel free to copy the `content/hud/DrillbertSleepingIndicator.tscn` scene/file from the [Example Mod](https://github.com/DomeKeeperMods/Docs-ExampleMod-DrillbertSleepIndicator) to your first mod.
 
-Let's assume you created the new HUD elements scene, added a script extending `HudElement` ([more about this here](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)) and setup working values for the HudElement properties.
+Let's assume you created the new HUD elements scene, added a script extending `HudElement` ([more about this here](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)) and set up working values for the HudElement properties.
 
 The new scene is saved at `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn` - now let's add it to the game!
 
-## Adding the HUD element to the Game
+<a name="adding-hud"></a>
+# Adding the HUD Element to the Game
 
 To do this, we need to add some code to our `mod_main.gd` file:
 ```GDScript
@@ -35,12 +51,14 @@ With this code, our new `addDrillbertHud()` method will be called each time a ne
 
 ![wiki_tut_hud_element_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/17ba7a08-4fb2-4732-a127-9eede39ffc3d)
 
-## Connecting the HUD element
+<a name="connecting-hud"></a>
+# Connecting the HUD Element
 There are a lot of ways to communicate between the extended `Drillbot.gd` script and our user interface.
 One of the easiest ways to do this is by making use of the `Data` singleton / class. You can read more about `Data` [here](https://github.com/DomeKeeperMods/Docs/wiki/Data-class).
 
 
-### Add a new Data property
+<a name="adding-data"></a>
+## Adding a New Data Property
 Let's create a new property in Data with this code in our `Drillbot.gd`:
 
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
@@ -63,7 +81,8 @@ func wakeUp():
 	Data.apply("drillbert.sleeping", false)
 ```
 
-### Listen to Data changes
+<a name="listening-data"></a>
+## Listening to Data Changes
 
 The next step is to listen to changes of this property. As the HUD element is the place where we want to react to a change to this property, this is also where we need to add the following code:
 
@@ -95,7 +114,8 @@ The mod is now working and pretty much "feature complete".
 
 But there are a couple of things we can do to improve it and make it work nicer.
 
-## Add support for loading games
+<a name="supporting-loading"></a>
+# Supporting Game Loading
 A lot of nodes have `serialize` and `deserialize` functions that are used to save and load the element.
 We can also find those in the vanilla `Drillbot.gd`. To support loading games and update our mod correctly, we can extend this function:
 ```GDScript
@@ -107,7 +127,8 @@ func deserialize(data: Dictionary):
 
 This will apply the correct value to our new `Data` property and like this, also update the HUD element.
 
-## Only show when having Drillbert
+<a name="showing-drillbert"></a>
+# Showing HUD Element Only When Drillbert Is Available
 We only want to show the new HUD element if the player unlocked Drillbert as a gadget!
 
 Knowing how `Data` works, we can listen to the property `drillbot.headcount` as this will change when the player gets the Drillbert gadget.
@@ -134,7 +155,8 @@ func addDrillbertHud():
 	var _hud = Level.hud.addHudElement({"hud": "mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn"})
 ```
 
-## Make it work with Drilliam
+<a name="working-drilliam"></a>
+# Making It Work with Drilliam
 Drillbert comes with an upgrade to add Drilliam, his sibling. Now we have a new scenario: two sleeping little "Drillberts", one wakes up, the other one is still sleeping. The HUD will update for waking up one of them, but the other is still asleep. This is a bit problematic. So let's update our code to take this into account.
 
 We should change the code in the `Drillbots.gd`:
@@ -169,4 +191,5 @@ The [tips over here](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mo
 
 ![domekeeper_mod_drillbert_sleep_indicator](https://github.com/DomeKeeperMods/Docs/assets/9423774/9bd9ae77-c98f-44d3-962e-4af71f93dc45)
 
+## Next Step
 **✨ Next Step: [Distributing your Mod](https://github.com/DomeKeeperMods/Docs/wiki/Distributing-your-Mod)**

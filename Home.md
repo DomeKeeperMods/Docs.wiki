@@ -14,3 +14,8 @@ As a **Player**, you want to head [over here](https://github.com/DomeKeeperMods/
 
 # 👨‍💻 For Mod Developers
 As a **Developer** you can check out our [documentation](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started) to make it as easy as possible getting started quickly and easily.
+
+## Community
+We are looking forward meeting you in the `#modding` channel of our Discord server!
+
+![Discord Banner 2](https://discordapp.com/api/guilds/788519597556891678/widget.png?style=banner2)

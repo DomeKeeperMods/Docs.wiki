@@ -8,6 +8,8 @@
 - [Updating Your Mod](#anchor-update)
 - [Final Steps](#anchor-finalize)
 
+---
+
 <a name="anchor-intro"></a>
 # Introduction
 To ensure your mod is successfully delivered to players, there are several steps you need to complete. 

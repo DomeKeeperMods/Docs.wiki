@@ -1,5 +1,3 @@
-# Modding Guide: Investigating the Game
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Searching Code](#searching-code)
@@ -8,11 +6,11 @@
 5. [Conclusion](#conclusion)
 6. [Next Step](#next-step)
 
-## Introduction <a name="introduction"></a>
+# Introduction <a name="introduction"></a>
 
 If you want to mod the base game, the first step typically involves investigating the vanilla game to find a suitable place to "hook" into. This guide will take you through the necessary steps.
 
-## Searching Code <a name="searching-code"></a>
+# Searching Code <a name="searching-code"></a>
 
 A powerful tool for identifying the right code snippets is `Find in Files`. You can access this in the Script Editor (top center or `CTRL+F3`), `Search > Find in Files`. Alternatively, `CTRL+Shift+F` will open the same `Find in Files` dialog.
 
@@ -26,7 +24,7 @@ The search results are displayed in the bottom center of the Godot Engine.
 
 Among the results, the script we need is `Drillbot.gd`.
 
-## Searching in the File System <a name="searching-files"></a>
+# Searching in the File System <a name="searching-files"></a>
 
 As an alternative to the above, you can also find specific Dome Keeper content using the File System tab. The Dome Keeper project has a logical structure that makes it relatively easy to locate the content you want to mod.
 
@@ -40,7 +38,7 @@ Close, but not quite. It turns out `drillbert` is called `drillbot` in the proje
 
 💡 **Tip:** Use the File System tab's search function to look for specific keywords.
 
-## Finding a Good Hook <a name="find-hook"></a>
+# Finding a Good Hook <a name="find-hook"></a>
 
 A typical modding requirement is the need to "hook" into existing code. You might need to monitor when certain events occur, track changes, or access existing data.
 
@@ -59,7 +57,7 @@ func goToSleep():
 
 Here, Drillbert transitions to the sleep state, making this an ideal place for our mod to get the information it needs.
 
-## Conclusion <a name="conclusion"></a>
+# Conclusion <a name="conclusion"></a>
 
 Various methods exist to sift through the game's code and assets to find what you need. This step is often the first in the modding process and can be the most time-consuming.
 

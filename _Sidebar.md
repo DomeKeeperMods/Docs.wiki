@@ -24,7 +24,7 @@
 - [Tech Tree and upgrades.yaml](https://github.com/DomeKeeperMods/Docs/wiki/Tech-Tree-and-upgrades.yaml)
 - [Style class](https://github.com/DomeKeeperMods/Docs/wiki/Style-class)
 - [Palette Swap](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Swap)
-- [HudElement class: Layout Size/Weights/Priority](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
+- [HudElement class](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
 
 ### Dome Keeper Tools
 - [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)

@@ -1,9 +1,9 @@
 
-**⚠️ Please make sure to read the guidelines in the [Getting Started](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started) page to learn how to legally decompile the game and use it for modding. ⚠️**
+**⚠️ Please make sure to read the guidelines in the [Getting Started](https://github.com/DomeKeeperMods/Docs/wiki/Getting-Started) page to learn how to legally decompile the game and use it for modding.**
 
-**⚠️ With uploading mods, you accept this mod-specific end-user liscence agreement (EULA). ⚠️**
+**⚠️ With uploading mods, you accept this mod-specific end-user liscence agreement (EULA).**
 
-**⚠️ Make sure to read it carefully before publishing mods. ⚠️**
+**⚠️ Make sure to read it carefully before publishing mods.**
 
 # Dome Keeper UGC/Mod policy
 ## Intro

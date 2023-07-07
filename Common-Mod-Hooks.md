@@ -1,19 +1,24 @@
-## `modInit()`
-Initializing a mod can be a bit tricky. It's not always clear when a mod is completely loaded and at which point it is safe to execute certain code that tries to interact with Dome Keepers code.
+## Table of Contents
+- [Mod Initialization: `modInit()`](#modinit)
+- [The `level_ready` Signal](#level_ready)
+- [Using `prepareGameMode()`](#preparegamemode)
+- [Parsing YAML Files: `parseUpgradesYaml()` / `parsePropertiesYaml()`](#parsingyaml)
 
-A good example would be parsing additional YAML files for your mod.
+---
 
-To make this easier, we provide you with a function called `modInit()`.
-To use this, your mods `mod_main.gd` script must be in the group `mod_init`.
+# Mod Initialization: `modInit()`
+<a name="modinit"></a>
 
-Adding your mod to this group can be done by adding the following line to the scripts `_ready()` function:
+The initialization of a mod can be complex, as it's not always clear when a mod has finished loading or when it's safe to execute certain code that interacts with Dome Keeper's code. A typical instance is the parsing of additional YAML files for your mod. 
+
+To simplify this process, we provide a function named `modInit()`. Your mod's `mod_main.gd` script must be in the `mod_init` group to use this function. To add your mod to this group, you need to include the following line in the script's `_ready()` function:
 
 ```GDScript
 func _ready():
-   `add_to_group("mod_init")`
+   add_to_group("mod_init")
 ```
 
-Then you can add the modInit() function and add what you need to do:
+You can then include the `modInit()` function and add your necessary codes:
 
 ```GDScript
 func modInit():
@@ -21,11 +26,10 @@ func modInit():
 	GameWorld.unlockElement(UPGRADE_NAME)
 ```
 
-## `level_ready` signal
-A lot of times you want your mod to run code when a level is "ready" and loaded.
-StageManager offers an useful signal for this: `level_ready`
+# The `level_ready` Signal
+<a name="level_ready"></a>
 
-One way of using this could look like this:
+Often, you want your mod to run code when a level is "ready" and loaded. StageManager offers a useful signal for this: `level_ready`. An example of its usage can look like this:
 
 ```GDScript
 func modInit():
@@ -35,13 +39,12 @@ func testMod():
    Level.stage.applyGadget(UPGRADE_NAME)
 ```
 
-## `prepareGameMode()`
-This is especially relevant if you plan to change anything game mode related with your mod (or even want to add your own game mode!).
-When a new game is started, `GameWorld.gd` will call a method called `prepareGameMode()` on all nodes that are in the group `gamemodes-prepare`.
+# Using `prepareGameMode()`
+<a name="preparegamemode"></a>
 
-The method is called with two parameters, the `modeId:String` which is the "name/id" of the game mode and `levelStartData:LevelStartData` which contains a lot of information relevant for generating the level.
+This function is particularly significant if you plan to modify anything related to game mode with your mod (or even if you want to add your own game mode!). When a new game starts, `GameWorld.gd` will call a method named `prepareGameMode()` on all nodes in the `gamemodes-prepare` group.
 
-An example of using this looks like this:
+The method is invoked with two parameters: `modeId:String`, which is the game mode's "name/id", and `levelStartData:LevelStartData`, which contains numerous information needed for generating the level. Here is an example of its usage:
 
 ```GDScript
 func _ready():
@@ -52,19 +55,16 @@ func prepareGameMode(modeId:String, levelStartData:LevelStartData):
       # change the loadout
 ```
 
-## `parseUpgradesYaml()` / `parsePropertiesYaml()`
-A **lot** of information in Dome Keeper is saved in it's original `upgrades.yaml` file in the top level project folder.
+# Parsing YAML Files: `parseUpgradesYaml()` / `parsePropertiesYaml()`
+<a name="parsingyaml"></a>
 
-From the different game modes, keepers, domes, upgrades and much more. Every property is defined in `upgrades.yaml`.
+A significant amount of information in Dome Keeper is stored in its original `upgrades.yaml` file in the top-level project folder. This includes game modes, keepers, domes, upgrades, and much more. Every property is defined in `upgrades.yaml`.
 
-It's also the file that will define how the tech tree looks. The vanilla `upgrades.yaml` is parsed at the **start of the game**.
+We've added a function to parse additional YAML files to make it easier for mod creators to modify the vanilla content or add new content. You can find this function in `Data.gd`.
 
-To make it easier for mod creators to add new content or change the vanilla content we added a function to parse additional yaml files.
-You can find the function in `Data.gd`.
+To see how a new gadget can look, check the [Hydra Launcher's yaml file](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/yaml/upgrades.yaml).
 
-A good example on how a new gadget can look like is available in the [Hydra Launcher's yaml file](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/yaml/upgrades.yaml).
-
-This file's path is then used as a parameter on the `Data.parseUpgradesYaml(path:String)` function:
+You can then use this file's path as a parameter in the `Data.parseUpgradesYaml(path:String)` function:
 
 ```GDScript
 func modInit():
@@ -72,6 +72,8 @@ func modInit():
 	Data.parseUpgradesYaml(pathToModYaml + "upgrades.yaml")
 ```
 
-This way, Dome Keeper will parse the file and add it to the gadgets and in-game, can also display the tech tree!
+Dome Keeper will parse the file, add it to the gadgets, and even display the tech tree in-game!
 
-The similar function is `parsePropertiesYaml(path:String)` which is used to add or change game properties. We recommend looking into both vanilla yaml files to understand where and when to change or use which of the two files and their respective functions.
+Similarly, `parsePropertiesYaml(path:String)` is used to modify or add game properties. We recommend examining both vanilla YAML files to understand when and where to change or use these two files and their corresponding functions.
+
+💡 You can read much more about parsing [yaml files and upgrades here](https://github.com/DomeKeeperMods/Docs/wiki/Tech-Tree-and-upgrades.yaml)

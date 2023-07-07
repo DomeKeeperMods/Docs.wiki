@@ -6,6 +6,8 @@
 5. [Conclusion](#conclusion)
 6. [Next Step](#next-step)
 
+---
+
 # Introduction <a name="introduction"></a>
 
 If you want to mod the base game, the first step typically involves investigating the vanilla game to find a suitable place to "hook" into. This guide will take you through the necessary steps.

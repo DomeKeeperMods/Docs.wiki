@@ -10,6 +10,8 @@
 - [Making It Work with Drilliam](#working-drilliam)
 - [Next Step](#next)
 
+---
+
 <a name="introduction"></a>
 # Introduction
 In this part, we will learn how to add HUD elements and how to interact with the `Data` system of Dome Keeper.

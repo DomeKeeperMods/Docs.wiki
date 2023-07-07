@@ -62,5 +62,5 @@ Here, Drillbert transitions to the sleep state, making this an ideal place for o
 
 Various methods exist to sift through the game's code and assets to find what you need. This step is often the first in the modding process and can be the most time-consuming.
 
-## Next Steps
-Now that you've found a place to hook your mod, proceed to the [next step: Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code).
+## Next Step
+✨ Now that you've found a place to hook your mod, proceed to the [next step: Extending Code](https://github.com/DomeKeeperMods/Docs/wiki/Extending-Code).

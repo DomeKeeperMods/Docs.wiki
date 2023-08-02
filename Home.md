@@ -16,4 +16,4 @@ As a **Developer** you can check out our [documentation](https://github.com/Dome
 ## Community
 We are looking forward meeting you in the `#modding` channel of our Discord server!
 
-![Discord Banner 2](https://discordapp.com/api/guilds/788519597556891678/widget.png?style=banner2)
+<a href="https://discord.gg/AxYpX7AaFP" target="_blank">![Discord Banner 2](https://discordapp.com/api/guilds/788519597556891678/widget.png?style=banner2)</a>

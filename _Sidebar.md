@@ -38,4 +38,4 @@
 ## Community
 <a href="https://discord.gg/AxYpX7AaFP" target="_blank"><img src="img/discord-logo.png" alt="drawing" width="60%"/></a>
 
-![Discord Shield](https://discordapp.com/api/guilds/788519597556891678/widget.png?style=shield)
+<a href="https://discord.gg/AxYpX7AaFP" target="_blank">![Discord Shield](https://discordapp.com/api/guilds/788519597556891678/widget.png?style=shield)</a>

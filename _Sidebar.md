@@ -31,6 +31,7 @@
 
 ### General
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices)
+- [Troubleshooting](https://github.com/DomeKeeperMods/Docs/wiki/Troubleshooting)
 - [Community and Feedback](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)
 - [Legal](https://github.com/DomeKeeperMods/Docs/wiki/Legal)
 

@@ -56,3 +56,18 @@ If you wish to minimize the impact on the base game, only load your extensions a
 For mods with a few [translations](https://github.com/DomeKeeperMods/Docs/wiki/Translations), managing the `translations.csv` file might suffice. 
 
 However, as a project expands, it's common to add more text and languages. Storing your translations in a spreadsheet—preferably in a cloud storage provider like Google Sheets—can simplify tracking and adding new translations. Most spreadsheet tools support exporting to CSV format.
+
+<a name="mod-loader-dev-tool"></a>
+# Mod Loader Dev Tool
+The Mod Loader Dev Tool can do some of the heavy lifting for you. It is recommended you download it just for that small decrease in tedium. For a complete listing of features, head over to the [Asset Lib](https://godotengine.org/asset-library/asset/1982).
+
+## Installation
+* Open the _AssetLib_ Tab in the Godot Editor
+* Search for _Mod Loader Dev Tool_
+* Click on _Download_
+* Click on _Install_
+* Go to _Project -> Project Settings -> Plugins_
+* Check the _Enable_ checkbox
+* Go to the _Mod Tool_ tab and start modding
+
+Source: [https://github.com/GodotModding/godot-mod-too](https://github.com/GodotModding/godot-mod-tool)

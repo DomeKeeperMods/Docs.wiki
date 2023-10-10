@@ -82,7 +82,7 @@ extends Node
 
 const MYMODNAME_LOG = "Raffa-DrillbertSleepIndicator"
 
-func _init(modLoader = ModLoader):
+func _init():
 	ModLoaderLog.info("Init", MYMODNAME_LOG)
 
 func _ready():

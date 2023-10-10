@@ -1,10 +1,31 @@
 ## Table of Contents
+- [Loadout Menu registration methods  in `Data.gd`](#register)
 - [Mod Initialization: `modInit()`](#modinit)
 - [The `level_ready` Signal](#level_ready)
 - [Using `prepareGameMode()`](#preparegamemode)
 - [Parsing YAML Files: `parseUpgradesYaml()` / `parsePropertiesYaml()`](#parsingyaml)
 
 ---
+
+# Loadout Menu registration methods in `Data.gd`
+<a name="register"></a>
+
+We provide different methods to register mod content for displaying it in the loadout stage.
+Choose one of the methods fitting to your content and the item will be displayed in the loadout selection in the corresponding menu:
+- `registerDome(domeId:String)`
+- `registerKeeper(keeperId:String)`
+- `registerGameMode(gameModeId:String)`
+- `registerGadget(gadgetId:String)` (Primary Gadgets)
+- `registerRunModifier(runModifierId:String)`
+- `registerPet(petId:String)`
+- `registerSkin(keeperId:String, skinId:String)`
+
+If you want your mod content to be shown in the loadout screen, call the method from your mods [`modInit()`](#modinit) like this:
+```GDScript
+func modInit():
+   Data.registerGadget("your_id")
+```
+
 
 # Mod Initialization: `modInit()`
 <a name="modinit"></a>

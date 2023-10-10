@@ -4,6 +4,7 @@
 - [Icons and Texts](#icons-and-texts)
 - [Properties and Translations](#properties-translations)
 - [Properties](#properties)
+   - [`type` (String)](#type)
    - [`predecessors` (Array)](#predecessors)
    - [`propertyChange` (Dictionary)](#propertyChange)
    - [`cost` (String)](#cost)
@@ -27,6 +28,7 @@ Let's consider the following example to understand how these top-level elements 
 
 ```yaml
 dome1:
+  type: dome
   slots: [primary, cellar, cellar, shaft, domesurface, backside]
   propertyChanges: 
     - dome.maxhealth = 800
@@ -48,7 +50,9 @@ domeHealthMeter:
   hud: content/hud/healthmeter/HealthMeter.tscn
 ```
 
-There are a few key differences here. Most importantly, this object has a `predecessors` property. This informs Dome Keeper that this is not a top-level (or root) element, and also defines where it will be located in the tech tree. In this case, the predecessors are all of the game's domes.
+There are a few key differences here. Most importantly, this object has a `predecessors` property and no `type` property. This informs Dome Keeper that this is not a top-level (or root) element, and also defines where it will be located in the tech tree. In this case, the predecessors are all of the game's domes.
+
+To qualify as a top-level element, an element has to have a valid [`type` property](#type)!
 
 Once the game has finished parsing a YAML file, it will have identified all top-level elements, their descendants, and their relationships. This results in a structure that can be visualized as follows:
 
@@ -124,6 +128,35 @@ As you can see, properties have a unique case with their values/translations. Cu
 Entries in the `upgrades.yaml` file can have different properties. These are parsed and transformed to provide the game with additional information. This includes details on what to display, the placement of the element in the tech tree, and any new HUD elements to be added, among other things.
 
 Let's examine the key properties that influence the behavior of a tech tree or how an element will be affected.
+
+
+<a name="type"></a>
+# `type` (String)
+
+This property describes the type of the upgrade/item. 
+
+**📛 This property is required for an item to work as a predecessor. 📛**
+
+The available types that are properly parsed by the game are:
+- `gamemode`
+- `dome`
+- `keeper`
+- `supplement`
+- `weapon`
+- `primarygadget`
+- `gadget`
+- `worldmodifier`
+
+**Examples:**
+```yaml
+dome1:
+  type: dome
+  ...
+
+keeper1:
+  type: keeper
+  ...
+```
 
 <a name="predecessors"></a>
 # `predecessors` (Array)

@@ -30,7 +30,7 @@ Thank you, and happy modding!
 # Prerequisites
 To start modding, ensure you have:
 - Dome Keeper on Steam.
-- Downloaded [GodotSteam 3.5.1](https://github.com/CoaguCo-Industries/GodotSteam/releases/tag/g351-s155-gs3184).
+- Downloaded [GodotSteam 4.2.2](https://github.com/GodotSteam/GodotSteam/releases/tag/v4.9-mp). Depending on your OS one of linux64, macos, win32, or win64
 - Downloaded the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp/releases) from their GitHub repo's releases section.
 - Read the [Guide for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players) for understanding how mods are used.
 
@@ -54,7 +54,7 @@ The initial step is to decompile the game using [GDRETools](https://github.com/b
 Post-decompilation, initiate the Godot Engine and import the decompiled game to commence mod development.
 
 ## Godot Engine and GodotSteam
-**🚨 Important:** Dome Keeper is developed using [GodotSteam](https://godotsteam.com/), a forked version of the Godot Engine with Steam API support. The standard Godot Engine lacks the tools necessary for Steam interfacing. If you attempt to run the game from the standard Godot Engine build, it will result in an error message.
+**🚨 Important:** Dome Keeper is developed using [GodotSteam](https://godotsteam.com/), a forked version of the Godot Engine with Steam API support. The standard Godot Engine lacks the tools necessary for Steam interfacing. In newer versions of the game, running it through the non-Steam version of the editor will work, but you won't be able to upload your mod to the workshop with it.
 
 To open your newly decompiled project, launch GodotSteam and click `Import`. 
 
@@ -72,7 +72,7 @@ Once the project is open in Godot, you can run the project at any time by clicki
 
 ![wiki_open_project_3](https://github.com/DomeKeeperMods/Docs/assets/9423774/1ce088ed-005e-4584-9a42-732eae0018f5)
 
-Alternatively, you can press `F5` to run the project.
+Alternatively, you can press `F5` (or the hotkey shown when hovering the play button) to run the project.
 
 # Translation Server fix
 
@@ -80,7 +80,7 @@ Post-decompilation, the project's translation files may experience issues, which
 
 ![wiki_open_project_4](https://github.com/DomeKeeperMods/Docs/assets/9423774/adc907ac-ec35-4fbf-84d4-afd04f03ad3d)
 
-To correct this, locate the `FixCsv.tscn` file in Godot's File System (usually found in the lower right corner of the Godot Engine window).
+To correct this, locate the `FixCsv.tscn` file in Godot's File System (usually found in the lower left corner of the Godot Engine window).
 
 ![wiki_fix_translation_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/51b2baa4-cd09-43d4-b723-a8b48cf20b1c)
 

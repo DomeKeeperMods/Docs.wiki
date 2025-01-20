@@ -25,6 +25,7 @@
 - [Style class](https://github.com/DomeKeeperMods/Docs/wiki/Style-class)
 - [Palette Swap](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Swap)
 - [HudElement class](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
+- [Known issues](https://github.com/DomeKeeperMods/Docs/wiki/Known-Issues)
 
 ### Dome Keeper Tools
 - [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)

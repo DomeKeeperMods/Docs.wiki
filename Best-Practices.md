@@ -70,4 +70,4 @@ The Mod Loader Dev Tool can do some of the heavy lifting for you. It is recommen
 * Check the _Enable_ checkbox
 * Go to the _Mod Tool_ tab and start modding
 
-Source: [https://github.com/GodotModding/godot-mod-too](https://github.com/GodotModding/godot-mod-tool)
+Source: [https://github.com/GodotModding/godot-mod-tool/tree/4.x](https://github.com/GodotModding/godot-mod-tool/tree/4.x)

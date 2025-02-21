@@ -29,11 +29,11 @@ Before diving into mod creation, familiarize yourself with GDScript and Godot if
 
 # Working with GDScript Mod Loader <a name="gdscript"></a>
 
-Dome Keeper utilizes the [GDScript Mod Loader](https://github.com/GodotModding/godot-mod-loader) for mod loading, management, and interaction. Its [documentation](https://github.com/GodotModding/godot-mod-loader/wiki) provides in-depth guidance on the required file structure, available API methods, and more. Be sure to familiarize yourself with the following documentation pages:
+Dome Keeper utilizes the [GDScript Mod Loader](https://github.com/GodotModding/godot-mod-loader) for mod loading, management, and interaction. Its [documentation](https://wiki.godotmodding.com/) provides in-depth guidance on the required file structure, available API methods, and more. Be sure to familiarize yourself with the following documentation pages:
 
-- [Mod Structure](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure)
-- [Mod Files](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Files)
-- [Mod Loader API](https://github.com/GodotModding/godot-mod-loader/wiki/ModLoader-API)
+- [Mod Structure](https://wiki.godotmodding.com/guides/modding/mod_structure/)
+- [Mod Files](https://wiki.godotmodding.com/guides/modding/mod_files/)
+- [Mod Loader API](https://wiki.godotmodding.com/api/mod_loader_api/)
 
 # Enabling Mods in the Local Project <a name="enabling"></a>
 
@@ -45,7 +45,7 @@ To allow Dome Keeper to load mods when testing the game locally, you need to ena
 
 # Creating a New Mod <a name="creating"></a>
 
-Let's dive into creating a new mod. Start by generating a set of necessary files and directories as per the [GDScript Mod Loader docs](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure).
+Let's dive into creating a new mod. Start by generating a set of necessary files and directories as per the [GDScript Mod Loader docs](https://wiki.godotmodding.com/guides/modding/mod_structure/).
 
 ## File Structure <a name="structure"></a>
 

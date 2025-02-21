@@ -57,7 +57,7 @@ Test your mod via Steam by zipping your mod and placing it in the Steam Workshop
 
 `...\Steam\steamapps\workshop\content\1637320\` (1637320 is Dome Keeper's Steam game id)
 
-Here, create a new folder with an unused name and place your mod's [zip file](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#zips). Now, when launching the game via Steam, your mod will appear in the list, allowing you to test it in Dome Keeper's live version.
+Here, create a new folder with an unused name and place your mod's [zip file](https://wiki.godotmodding.com/guides/modding/mod_structure/#zips). Now, when launching the game via Steam, your mod will appear in the list, allowing you to test it in Dome Keeper's live version.
 
 # <a name="debugging-tools"></a>Additional Godot Debugging Tools
 

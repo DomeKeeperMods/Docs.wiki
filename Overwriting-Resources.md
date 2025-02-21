@@ -22,7 +22,7 @@ func _init():
 
 In this example, `hydralauncher.png` is *virtually copied* to `res://content/icons`, which enables Dome Keeper to automatically find the icon for this mod's tech tree.
 
-Additional information on this topic can be found in the Mod Loader's [documentation about overwrites](https://github.com/GodotModding/godot-mod-loader/wiki/Overwriting-Game-Resources). You can also refer to the [Hydra Launcher mod's `overwrites.gd`](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/overwrites.gd).
+Additional information on this topic can be found in the Mod Loader's [documentation about overwrites](https://wiki.godotmodding.com/guides/modding/overwriting_game_resources/). You can also refer to the [Hydra Launcher mod's `overwrites.gd`](https://github.com/DomeKeeperMods/DomeKeeper-HydraLauncher/blob/main/src/mods-unpacked/Raffa-HydraLauncher/overwrites.gd).
 
 # <a name="potential-pitfalls"></a>Potential Pitfalls
 

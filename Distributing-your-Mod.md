@@ -33,7 +33,7 @@ To ensure your mod is successfully delivered to players, there are several steps
 
 # Zipping Your Mod
 
-Before uploading your mod to the Steam Workshop, it's essential to create a zip file containing its content. You'll find a comprehensive guide detailing what should be included in the zip file and its structure at the [Mod Loader docs](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#zips).
+Before uploading your mod to the Steam Workshop, it's essential to create a zip file containing its content. You'll find a comprehensive guide detailing what should be included in the zip file and its structure at the [Mod Loader docs](https://wiki.godotmodding.com/guides/modding/mod_structure/#zips).
 
 ⚠️ It is highly recommended to use the [Godot Mod Tool](https://github.com/GodotModding/godot-mod-tool/tree/4.x) which does the zipping with the `.godot/imported/` files just for you. It also adds an interface to modify your manifest.json.
 The Mod Tool is included in the project files since Dome Keeper 4.2.1, you can enable it in the top menu bar -> Project -> Project settings -> Tab: Plugins. A new main screen will appear in the top center of the Godot window, next to the 2D and 3D views where you can access it and export your mod.
@@ -54,7 +54,7 @@ If your mod includes additional folders like `extensions`, `overwrites`, scripts
 
 Please only include files in `.godot/imported/` that your mod has **specifically created**. If you're using images or sounds already present in the base game, do NOT include these files in your mod.
 
-You can find more information [here](https://github.com/GodotModding/godot-mod-loader/wiki/Mod-Structure#import).
+You can find more information [here](https://wiki.godotmodding.com/guides/modding/mod_structure/#the-import-folder).
 
 In our demonstration, we have **three new image files for our mod**:
 

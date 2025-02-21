@@ -27,7 +27,7 @@
 - [HudElement class](https://github.com/DomeKeeperMods/Docs/wiki/HudElement-class)
 - [Known issues](https://github.com/DomeKeeperMods/Docs/wiki/Known-Issues)
 
-### Dome Keeper Tools
+### [Dome Keeper Tools](https://github.com/DomeKeeperMods/Docs/wiki/Tools)
 - [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)
 
 ### General

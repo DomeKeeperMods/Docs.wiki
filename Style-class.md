@@ -36,3 +36,5 @@ You will find this function call used extensively throughout the Dome Keeper's c
 
 ## Prevent Unwanted Styling
 If you want specific nodes to be omitted from getting styled recursively, the easiest way is to add them to a group _unstyled_. This way they will be skipped even if Style.init() is called on them.
+
+If you copied a vanilla element like a resource drop, you may have to clear the inherited material.

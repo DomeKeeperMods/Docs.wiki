@@ -71,11 +71,11 @@ To execute the original code from the extended script, we need to call the origi
 
 ```GDScript
 func goToSleep():
-	.goToSleep()
+	super() # this calls the base class function
 	print("Drillbert goes ZzZ...")
 
 func wakeUp():
-	.wakeUp()
+	super()
 	print("Good morning Drillbert!")
 ```
 

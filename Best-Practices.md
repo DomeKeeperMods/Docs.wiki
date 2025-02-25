@@ -40,7 +40,7 @@ Scripts can easily extend functions and still invoke the original function using
 extends "res://stages/level/LevelStage.gd"
 
 func landDome():
-   .landDome()
+   super() # this calls the base class function
    # do additional mod stuff
 ```
 

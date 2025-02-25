@@ -75,11 +75,11 @@ To change this value, we also add new code to the other two functions and replac
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
 ```GDScript
 func goToSleep():
-	.goToSleep()
+	super() # this calls the base class function
 	Data.apply("drillbert.sleeping", true)
 
 func wakeUp():
-	.wakeUp()
+	super()
 	Data.apply("drillbert.sleeping", false)
 ```
 
@@ -122,7 +122,7 @@ A lot of nodes have `serialize` and `deserialize` functions that are used to sav
 We can also find those in the vanilla `Drillbot.gd`. To support loading games and update our mod correctly, we can extend this function:
 ```GDScript
 func deserialize(data: Dictionary):
-	.deserialize(data)
+	super(data) # this calls the base class function
 	if state == State.SLEEPING:
 		Data.apply("drillbert.sleeping", true)
 ```
@@ -170,12 +170,12 @@ func _ready():
 	Data.apply("drillbert.sleeping", false)
 
 func deserialize(data: Dictionary):
-	.deserialize(data)
+	super(data) # this calls the base class function
 	if state == State.SLEEPING:
 		Data.apply("drillbert.sleeping", true)
 
 func setState(to):
-	.setState(to)
+	super(to)
 	if to == State.SLEEPING:
 		Data.apply("drillbert.sleeping", true)
 	else:

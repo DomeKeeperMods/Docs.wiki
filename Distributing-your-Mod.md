@@ -76,20 +76,23 @@ When uploading a mod to the Steam Workshop, you'll need at least one image to se
 
 # Uploading Your Mod to Steam Workshop
 
-To upload your mod, find the `ModUploader.tscn` scene inside the game file, and run this specific scene.
+To upload your mod, find the `ModUploader.tscn` scene inside the game files, open it and run the scene alone by using 
+the "Run Current Scene" button in the top right.
 
-# **INSERT SCREENSHOT HERE**
+![uploader_run.png](img/uploader_run.png)
 
 The Mod Uploader will open. You need to:
 
 - Select the mod's zip file
-- Select the mod's preview image
-- Read and accept the EULA
-- _Select the workshop ID if you're updating a mod you already created before_
+- Select the mod's preview image (512 x 512px png or jpg)
+- Read and accept the Steam EULA if you are redirected
+- _Paste your workshop item ID if you're updating a mod you already created before_
 
 Finally, press Upload 🎉
 
 Once you see the message "Item successfully uploaded" in the mini console, you can close the Mod Uploader.
+
+![uploader.png](img/uploader.png)
 
 <a name="anchor-edit"></a>
 

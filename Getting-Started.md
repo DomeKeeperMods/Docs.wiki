@@ -30,7 +30,7 @@ Thank you, and happy modding!
 # Prerequisites
 To start modding, ensure you have:
 - Dome Keeper on Steam.
-- Downloaded [GodotSteam 4.2.2](https://github.com/GodotSteam/GodotSteam/releases/tag/v4.9-mp). Depending on your OS one of linux64, macos, win32, or win64
+- Downloaded [our custom Godot 4.3 build](https://github.com/DomeKeeperMods/Docs/releases/tag/5.1). Depending on your OS one of linux64, macos, win32, or win64
 - Downloaded the latest version of [GDRETools](https://github.com/bruvzg/gdsdecomp/releases) from their GitHub repo's releases section.
 - Read the [Guide for Players](https://github.com/DomeKeeperMods/Docs/wiki/For-Players) for understanding how mods are used.
 

@@ -38,7 +38,7 @@ To do this, we need to add some code to our `mod_main.gd` file:
 func _ready():
 	ModLoaderLog.info("Done", MYMODNAME_LOG)
 	add_to_group("mod_init")
-	StageManager.connect("level_ready", self, "addDrillbertHud")
+	StageManager.level_ready.connect(addDrillbertHud)
 
 func addDrillbertHud():
 	var hud = Level.hud.addHudElement({"hud": "mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn"})

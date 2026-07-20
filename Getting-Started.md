@@ -54,9 +54,9 @@ The initial step is to decompile the game using [GDRETools](https://github.com/b
 Post-decompilation, initiate the Godot Engine and import the decompiled game to commence mod development.
 
 ## Godot Engine and GodotSteam
-**🚨 Important:** Dome Keeper is developed using [GodotSteam](https://godotsteam.com/), a forked version of the Godot Engine with Steam API support. The standard Godot Engine lacks the tools necessary for Steam interfacing. In newer versions of the game, running it through the non-Steam version of the editor will work, but you won't be able to upload your mod to the workshop with it.
+**🚨 Important:** Dome Keeper is developed using [a custom fork](https://github.com/DomeKeeperMods/Docs/releases/tag/5.1) of the Godot Engine with many improvements necessary for multiplayer. Running any other version of the engine will not work.
 
-To open your newly decompiled project, launch GodotSteam and click `Import`. 
+To open your newly decompiled project, launch Godot and click `Import`. 
 
 ![wiki_open_project_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/e9ce7af6-5dce-4ec2-99a9-74bca7b5e374)
 

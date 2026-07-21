@@ -41,15 +41,17 @@ func _ready():
 	StageManager.level_ready.connect(addDrillbertHud)
 
 func addDrillbertHud():
-	var hud = Level.hud.addHudElement({"hud": "mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn"})
+	var scene = load("res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn")
+	Level.addHudElement(scene, "team1")
 ```
 
-The `Hud.tscn` scene already has a method to add new HUD elements called `addHudElement` and we can get access to the Hud by using `Level.hud`.
-We just need to wait until the Hud is ready.
+Hud elements can easily be added to a player or a whole team using `Level.addHudElement(scene, teamOrPlayerId)`. We just need to wait until the level is ready.
 
 To do this we connect our script to the `level_ready` signal of the `StageManager`. This is signal is emitted when the level is ready. We recommend checking out the [official docs about signals](https://docs.godotengine.org/en/3.6/getting_started/step_by_step/signals.html).
 
 With this code, our new `addDrillbertHud()` method will be called each time a new level is ready. When we start the game and start a new game, we can see that the HUD element is added to the game's interface.
+
+⚠️ **Note:** You may notice, that we hard coded the teamId 'team1' into `Level.addHudElement(scene, "team1")`. This way, the hud is only added to all players of team1. We will fix that in a later step.
 
 ![wiki_tut_hud_element_1](https://github.com/DomeKeeperMods/Docs/assets/9423774/17ba7a08-4fb2-4732-a127-9eede39ffc3d)
 
@@ -66,21 +68,26 @@ Let's create a new property in Data with this code in our `Drillbot.gd`:
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
 ```GDScript
 func _ready():
-	Data.apply("drillbert.sleeping", false)
+	var drillbot = chain.reference_object as Drillbot
+	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	chain.execute_next()
 ```
-This will add a new property to `Data` and set it's value to false.
+This will add a new property to `Data` and set it's value to false. 
+Since the multiplayer update, most nodes and most properties belong to a team or a player. So we usually can use the nodes teamId or playerId to write the correct data property. In this case we get the teamId from the Drillbot that we are modifying.
 
 To change this value, we also add new code to the other two functions and replace our `print` lines:
 
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
 ```GDScript
 func goToSleep():
-	super() # this calls the base class function
-	Data.apply("drillbert.sleeping", true)
+	var drillbot = chain.reference_object as Drillbot
+	Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+	chain.execute_next()
 
 func wakeUp():
-	super()
-	Data.apply("drillbert.sleeping", false)
+	var drillbot = chain.reference_object as Drillbot
+	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	chain.execute_next()
 ```
 
 <a name="listening-data"></a>
@@ -91,7 +98,7 @@ The next step is to listen to changes of this property. As the HUD element is th
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.gd`
 ```GDScript
 func _ready():
-	Data.listen(self, "drillbert.sleeping", true)
+	Data.listen(self, teamId + "drillbert.sleeping", true)
 ```
 
 💡 **Tip:** By holding `CTRL` and left clicking on highlighted function names, you will jump to the corresponding function. Try it with `listen` in `Data.listen`
@@ -99,18 +106,17 @@ func _ready():
 Above the `listen` function in `Data.gd` you will find boilerplate code on how to implement the function. We will use this template to build the code to react to the change of the property in our HUD Element script:
 ```GDScript
 func propertyChanged(property:String, oldValue, newValue):
-	match property:
-		# ONLY LOWERCASE HERE
-		"drillbert.sleeping":
-			if newValue == true:
-				$Sleeping.show()
-				$Awake.hide()
-			elif newValue == false:
-				$Sleeping.hide()
-				$Awake.show()
+	# ONLY LOWERCASE HERE
+	if property == teamId + "drillbert.sleeping":
+		if newValue == true:
+			$Sleeping.show()
+			$Awake.hide()
+		elif newValue == false:
+			$Sleeping.hide()
+			$Awake.show()
 ```
 
-This code will hide and show certain nodes, based on the value of `drillbert.sleeping`.
+This code will hide and show certain nodes, based on the value of a teams `drillbert.sleeping`.
 
 The mod is now working and pretty much "feature complete".
 
@@ -121,10 +127,11 @@ But there are a couple of things we can do to improve it and make it work nicer.
 A lot of nodes have `serialize` and `deserialize` functions that are used to save and load the element.
 We can also find those in the vanilla `Drillbot.gd`. To support loading games and update our mod correctly, we can extend this function:
 ```GDScript
-func deserialize(data: Dictionary):
-	super(data) # this calls the base class function
-	if state == State.SLEEPING:
-		Data.apply("drillbert.sleeping", true)
+func deserialize(chain: ModLoaderHookChain, data: Dictionary):
+	var drillbot = chain.reference_object as Drillbot
+	if drillbot.state == Drillbot.State.SLEEPING:
+		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+	chain.execute_next([data])
 ```
 
 This will apply the correct value to our new `Data` property and like this, also update the HUD element.
@@ -133,7 +140,7 @@ This will apply the correct value to our new `Data` property and like this, also
 # Showing HUD Element Only When Drillbert Is Available
 We only want to show the new HUD element if the player unlocked Drillbert as a gadget!
 
-Knowing how `Data` works, we can listen to the property `drillbot.headcount` as this will change when the player gets the Drillbert gadget.
+Knowing how `Data` works, we can listen to the property `TEAMID.drillbot.headcount` as this will change when a team gets the Drillbert gadget. `TEAMID` needs to be replaced with the actual teamId so that we can add the hud for the correct team. For that to happen we get a list of all teams and listen to when that team gets the Drillbert gadget.
 
 Let's change some code in our `mod_main.gd`:
 
@@ -144,48 +151,53 @@ func _ready():
 	StageManager.connect("level_ready", self, "listenToDrillbot")
 
 func listenToDrillbot():
-	Data.listen(self, "drillbot.headcount")
+	for team in Keepers.all.getRelatedTeams():
+		Data.listen(self, "%s.drillbot.headcount" % team, true)
 
 func propertyChanged(property:String, oldValue, newValue):
-	match property:
-		# ONLY LOWERCASE HERE
-		"drillbot.headcount":
-			if newValue == 1:
-				addDrillbertHud()
+	# ONLY LOWERCASE HERE
+	if property.contains("drillbot.headcount") and newValue >= 1:
+		var team = property.split(".")[0]
+		addDrillbertHud(team)
 
-func addDrillbertHud():
-	var _hud = Level.hud.addHudElement({"hud": "mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn"})
+func addDrillbertHud(teamId):
+	var scene = load("res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.tscn")
+	Level.addHudElement(scene, teamId)
 ```
 
 <a name="working-drilliam"></a>
 # Making It Work with Drilliam
 Drillbert comes with an upgrade to add Drilliam, his sibling. Now we have a new scenario: two sleeping little "Drillberts", one wakes up, the other one is still sleeping. The HUD will update for waking up one of them, but the other is still asleep. This is a bit problematic. So let's update our code to take this into account.
 
-We should change the code in the `Drillbots.gd`:
+We should change the code in the `Drillbot.gd`:
 ```GDScript
 func _ready():
-	for drillbert in get_tree().get_nodes_in_group("drillbots"):
-		if drillbert.state == State.SLEEPING:
+	var drillbot = chain.reference_object as Drillbot
+	for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
+		if drillbert.state == Drillbot.State.SLEEPING:
 			return
-	Data.apply("drillbert.sleeping", false)
+	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	chain.execute_next()
 
 func deserialize(data: Dictionary):
-	super(data) # this calls the base class function
-	if state == State.SLEEPING:
-		Data.apply("drillbert.sleeping", true)
+	var drillbot = chain.reference_object as Drillbot
+	if drillbot.state == Drillbot.State.SLEEPING:
+		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+	chain.execute_next([data])
 
 func setState(to):
-	super(to)
-	if to == State.SLEEPING:
-		Data.apply("drillbert.sleeping", true)
+	var drillbot = chain.reference_object as Drillbot
+	if to == Drillbot.State.SLEEPING:
+		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
 	else:
-		for drillbert in get_tree().get_nodes_in_group("drillbots"):
-			if drillbert.state == State.SLEEPING:
+		for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
+			if drillbert.state == Drillbot.State.SLEEPING:
 				return
-		Data.apply("drillbert.sleeping", false)
+		Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	chain.execute_next([to])
 ```
 
-This way, the icon will only display Drillbert being awake when both of the siblings are awake.
+This way, the icon will only display Drillbert being awake when all of the siblings are awake.
 
 With this change, the mod is complete and we can upload it to the Steam Workshop!
 We always recommend testing a few different scenarios with a new mod, like saving & loading. Different maps, modes etc.

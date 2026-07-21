@@ -54,11 +54,11 @@ You simply can test the multiplayer scenario using the local splitscreen. But we
 
 Navigate to Debug -> Customize Run Instances...
 
-![multiplayer_1](https://github.com/user-attachments/assets/3e68c597-1c2e-48c7-8903-71d2055d6dfc)
+![multiplayer_1](https://github.com/user-attachments/assets/fa430d06-87e8-45ea-8ffb-eaacfb00625c)
 
 In here you can set the checkmark Enable Multiple Instances and set the amount of instances you want to start
 
-![multiplayer_2](https://github.com/user-attachments/assets/a1286cb7-a243-429f-b3bf-58683efc1f83)
+![multiplayer_2](https://github.com/user-attachments/assets/1fdd2aca-372c-498c-a909-893dfe7479ba)
 
 With that set, Godot will now always start the number of set instances which can be used to test in local network. 
 

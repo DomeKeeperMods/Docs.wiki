@@ -3,6 +3,7 @@
 - [Switching to Dev Mode](#dev-mode)
 - [Utilizing the Cheat Menu](#cheat-menu)
 - [Exploring the Remote Tree](#remote-tree)
+- [Testing for multiplayer](#multiplayer)
 - [Testing Your Mod Zip Locally](#local-testing)
 - [Testing Your Mod in Steam](#steam-testing)
 - [Additional Godot Debugging Tools](#debugging-tools)
@@ -46,6 +47,18 @@ The Godot Engine offers a helpful feature called the `Remote Tree`. By clicking 
 ![wiki_testing_3](https://github.com/DomeKeeperMods/Docs/assets/9423774/e8957433-1ad9-4d56-bf9b-f07d69ccb6e8)
 
 The `Remote Tree` allows you to view all nodes currently in the game, including your mod. In the Inspector, you can examine all real values or variables during runtime.
+
+# <a mame= "multiplayer"></a>Testing for multiplayer
+
+You simply can test the multiplayer scenario using the local splitscreen. But we generally recommend testing with multiple clients, which godot has a helpful debugging feature: multiple run instances. 
+
+Navigate to Debug -> Customize Run Instances...
+![multiplayer_1](https://github.com/user-attachments/assets/a09ab4cf-d7ce-4098-9e69-59cbfdfca4b0)
+
+In here you can set the checkmark Enable Multiple Instances and set the amount of instances you want to start
+![multiplayer_2](https://github.com/user-attachments/assets/8f09b9d8-f606-4d70-8b65-0530a9ab8f2a)
+
+With that set, Godot will now always start the number of set instances which can be used to test in local network. 
 
 # <a name="local-testing"></a>Testing Your Mod Zip Locally
 

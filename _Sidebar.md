@@ -32,6 +32,7 @@
 - [Palette Recolor](https://github.com/DomeKeeperMods/Docs/wiki/Palette-Recolor)
 
 ### General
+- [Further Examples](https://github.com/DomeKeeperMods/Docs/wiki/Further-Examples)
 - [Best Practices](https://github.com/DomeKeeperMods/Docs/wiki/Best-Practices)
 - [Troubleshooting](https://github.com/DomeKeeperMods/Docs/wiki/Troubleshooting)
 - [Community and Feedback](https://github.com/DomeKeeperMods/Docs/wiki/Community-and-Feedback)

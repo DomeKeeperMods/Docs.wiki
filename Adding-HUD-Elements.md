@@ -79,12 +79,12 @@ To change this value, we also add new code to the other two functions and replac
 
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
 ```GDScript
-func goToSleep():
+func goToSleep(chain: ModLoaderHookChain):
 	var drillbot = chain.reference_object as Drillbot
 	Data.apply(drillbot.teamId + "drillbert.sleeping", true)
 	chain.execute_next()
 
-func wakeUp():
+func wakeUp(chain: ModLoaderHookChain):
 	var drillbot = chain.reference_object as Drillbot
 	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
 	chain.execute_next()
@@ -171,7 +171,7 @@ Drillbert comes with an upgrade to add Drilliam, his sibling. Now we have a new 
 
 We should change the code in the `Drillbot.gd`:
 ```GDScript
-func _ready():
+func _ready(chain: ModLoaderHookChain):
 	var drillbot = chain.reference_object as Drillbot
 	for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
 		if drillbert.state == Drillbot.State.SLEEPING:
@@ -179,13 +179,13 @@ func _ready():
 	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
 	chain.execute_next()
 
-func deserialize(data: Dictionary):
+func deserialize(chain: ModLoaderHookChain, data: Dictionary):
 	var drillbot = chain.reference_object as Drillbot
 	if drillbot.state == Drillbot.State.SLEEPING:
 		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
 	chain.execute_next([data])
 
-func setState(to):
+func setState(chain: ModLoaderHookChain, to):
 	var drillbot = chain.reference_object as Drillbot
 	if to == Drillbot.State.SLEEPING:
 		Data.apply(drillbot.teamId + "drillbert.sleeping", true)

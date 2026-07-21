@@ -37,11 +37,11 @@ extends Object
 
 func goToSleep(chain: ModLoaderHookChain):
 	print("Drillbert goes ZzZ...")
-        chain.execute_next()
+	chain.execute_next()
 
 func wakeUp(chain: ModLoaderHookChain):
 	print("Good morning Drillbert!")
-        chain.execute_next()
+	chain.execute_next()
 ```
 
 Before we can test it in the game, we need to inform ModLoader that we have a file requiring extension. Hooks can either be registered one by one or a whole file can be registered at once. For the latter it is important, that the functions in the file match the vanilla function names. We can accomplish this by modifying some code in our `mod_main.gd`:

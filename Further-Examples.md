@@ -1,0 +1,2 @@
+# New Monster, New Keeper
+With adjusting the modding support to the multiplayer update, we also updated the compabability between multiple mods when adding new content. For that we added two examples which can be found [here](https://github.com/DomeKeeperMods/Multiplayer-Examples/tree/main)

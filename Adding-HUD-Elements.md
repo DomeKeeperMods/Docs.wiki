@@ -188,7 +188,7 @@ func deserialize(chain: ModLoaderHookChain, data: Dictionary):
 func setState(chain: ModLoaderHookChain, to):
 	var drillbot = chain.reference_object as Drillbot
 	if to == Drillbot.State.SLEEPING:
-		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+		Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
 	else:
 		for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
 			if drillbert.state == Drillbot.State.SLEEPING:

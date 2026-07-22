@@ -69,7 +69,7 @@ Let's create a new property in Data with this code in our `Drillbot.gd`:
 ```GDScript
 func _ready():
 	var drillbot = chain.reference_object as Drillbot
-	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
 	chain.execute_next()
 ```
 This will add a new property to `Data` and set it's value to false. 
@@ -81,12 +81,12 @@ To change this value, we also add new code to the other two functions and replac
 ```GDScript
 func goToSleep(chain: ModLoaderHookChain):
 	var drillbot = chain.reference_object as Drillbot
-	Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+	Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
 	chain.execute_next()
 
 func wakeUp(chain: ModLoaderHookChain):
 	var drillbot = chain.reference_object as Drillbot
-	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
 	chain.execute_next()
 ```
 
@@ -98,7 +98,7 @@ The next step is to listen to changes of this property. As the HUD element is th
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/hud/DrillbertSleepingIndicator.gd`
 ```GDScript
 func _ready():
-	Data.listen(self, teamId + "drillbert.sleeping", true)
+	Data.listen(self, teamId + ".drillbert.sleeping", true)
 ```
 
 💡 **Tip:** By holding `CTRL` and left clicking on highlighted function names, you will jump to the corresponding function. Try it with `listen` in `Data.listen`
@@ -107,7 +107,7 @@ Above the `listen` function in `Data.gd` you will find boilerplate code on how t
 ```GDScript
 func propertyChanged(property:String, oldValue, newValue):
 	# ONLY LOWERCASE HERE
-	if property == teamId + "drillbert.sleeping":
+	if property == teamId + ".drillbert.sleeping":
 		if newValue == true:
 			$Sleeping.show()
 			$Awake.hide()
@@ -130,7 +130,7 @@ We can also find those in the vanilla `Drillbot.gd`. To support loading games an
 func deserialize(chain: ModLoaderHookChain, data: Dictionary):
 	var drillbot = chain.reference_object as Drillbot
 	if drillbot.state == Drillbot.State.SLEEPING:
-		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+		Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
 	chain.execute_next([data])
 ```
 
@@ -176,13 +176,13 @@ func _ready(chain: ModLoaderHookChain):
 	for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
 		if drillbert.state == Drillbot.State.SLEEPING:
 			return
-	Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+	Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
 	chain.execute_next()
 
 func deserialize(chain: ModLoaderHookChain, data: Dictionary):
 	var drillbot = chain.reference_object as Drillbot
 	if drillbot.state == Drillbot.State.SLEEPING:
-		Data.apply(drillbot.teamId + "drillbert.sleeping", true)
+		Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
 	chain.execute_next([data])
 
 func setState(chain: ModLoaderHookChain, to):
@@ -193,7 +193,7 @@ func setState(chain: ModLoaderHookChain, to):
 		for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
 			if drillbert.state == Drillbot.State.SLEEPING:
 				return
-		Data.apply(drillbot.teamId + "drillbert.sleeping", false)
+		Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
 	chain.execute_next([to])
 ```
 

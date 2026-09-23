@@ -68,9 +68,7 @@ Let's create a new property in Data with this code in our `Drillbot.gd`:
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
 ```GDScript
 func _ready():
-	var drillbot = chain.reference_object as Drillbot
-	Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
-	chain.execute_next()
+	Data.apply(teamId + ".drillbert.sleeping", false)
 ```
 This will add a new property to `Data` and set it's value to false. 
 Since the multiplayer update, most nodes and most properties belong to a team or a player. So we usually can use the nodes teamId or playerId to write the correct data property. In this case we get the teamId from the Drillbot that we are modifying.
@@ -79,15 +77,11 @@ To change this value, we also add new code to the other two functions and replac
 
 `res://mods-unpacked/Raffa-DrillbertSleepIndicator/extensions/content/gadgets/drillbot/Drillbot.gd`
 ```GDScript
-func goToSleep(chain: ModLoaderHookChain):
-	var drillbot = chain.reference_object as Drillbot
-	Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
-	chain.execute_next()
+func goToSleep():
+	Data.apply(teamId + ".drillbert.sleeping", true)
 
-func wakeUp(chain: ModLoaderHookChain):
-	var drillbot = chain.reference_object as Drillbot
-	Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
-	chain.execute_next()
+func wakeUp():
+	Data.apply(teamId + ".drillbert.sleeping", false)
 ```
 
 <a name="listening-data"></a>
@@ -127,11 +121,9 @@ But there are a couple of things we can do to improve it and make it work nicer.
 A lot of nodes have `serialize` and `deserialize` functions that are used to save and load the element.
 We can also find those in the vanilla `Drillbot.gd`. To support loading games and update our mod correctly, we can extend this function:
 ```GDScript
-func deserialize(chain: ModLoaderHookChain, data: Dictionary):
-	var drillbot = chain.reference_object as Drillbot
-	if drillbot.state == Drillbot.State.SLEEPING:
-		Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
-	chain.execute_next([data])
+func deserialize(data: Dictionary):
+	if state == Drillbot.State.SLEEPING:
+		Data.apply(teamId + ".drillbert.sleeping", true)
 ```
 
 This will apply the correct value to our new `Data` property and like this, also update the HUD element.
@@ -171,30 +163,24 @@ Drillbert comes with an upgrade to add Drilliam, his sibling. Now we have a new 
 
 We should change the code in the `Drillbot.gd`:
 ```GDScript
-func _ready(chain: ModLoaderHookChain):
-	var drillbot = chain.reference_object as Drillbot
-	for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
+func _ready():
+	for drillbert in get_tree().get_nodes_in_group("drillbots"):
 		if drillbert.state == Drillbot.State.SLEEPING:
 			return
-	Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
-	chain.execute_next()
+	Data.apply(teamId + ".drillbert.sleeping", false)
 
-func deserialize(chain: ModLoaderHookChain, data: Dictionary):
-	var drillbot = chain.reference_object as Drillbot
+func deserialize(data: Dictionary):
 	if drillbot.state == Drillbot.State.SLEEPING:
-		Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
-	chain.execute_next([data])
+		Data.apply(teamId + ".drillbert.sleeping", true)
 
-func setState(chain: ModLoaderHookChain, to):
-	var drillbot = chain.reference_object as Drillbot
+func setState(to):
 	if to == Drillbot.State.SLEEPING:
-		Data.apply(drillbot.teamId + ".drillbert.sleeping", true)
+		Data.apply(teamId + ".drillbert.sleeping", true)
 	else:
-		for drillbert in drillbot.get_tree().get_nodes_in_group("drillbots"):
+		for drillbert in get_tree().get_nodes_in_group("drillbots"):
 			if drillbert.state == Drillbot.State.SLEEPING:
 				return
-		Data.apply(drillbot.teamId + ".drillbert.sleeping", false)
-	chain.execute_next([to])
+		Data.apply(teamId + ".drillbert.sleeping", false)
 ```
 
 This way, the icon will only display Drillbert being awake when all of the siblings are awake.

@@ -20,31 +20,30 @@ Let's create the new script and the necessary folders. We first need to add the 
 After this, right-click on the `drillbot` folder and click `New Script`. Let's name this script `Drillbot.gd`.
 
 # Extending the Vanilla Script <a name="extend-script"></a>
-You can extend a vanilla script in two ways; either with [Script Hooks](https://wiki.godotmodding.com/guides/modding/script_hooks/) or with [Script Extensions](https://wiki.godotmodding.com/guides/modding/script_extensions/). Generally the latter is the better approach, but it's not possible to extend scripts that have a global class name.
-
-As the vanilla `Drillbot.gd` has a global class name, we can not extend the script but add hooks for it's functions that get called whenever the base function is called. You can add as many hooks to a function as you like. They get called one after another.
+This script will **extend** the vanilla `Drillbot.gd` script.
 
 Any class that shall contain script hooks need to extend `Object`, so the **first line** in our new **modded** `Drillbot.gd` should read as follows:
-```GDscript
-extends Object
 ```
+GDscript
+extends "res://content/gadgets/drillbot/Drillbot.gd"
+```
+You can find the path to the vanilla script by searching for it in the File System, right-clicking, and selecting `Copy Path`:
 
-To add functionality to our script, we need to add the functions we want to hook onto. The funktions need to take in the `chain: ModLoaderHookChain` parameter, followed by all the same parameters the base function receives. Also the functions should always call `chain.execute_next()` for all hooked scripts to work.
-We aim to add hooks for `goToSleep()` and `wakeUp()`, which are relevant to our mod:
+![wiki_extending_code_2](https://github.com/DomeKeeperMods/Docs/assets/9423774/65a6431e-4473-4c60-92be-2c93cccb5168)
+
+To add functionality to our script, we need to *overwrite* the `goToSleep()` and `wakeUp()` functions, which are relevant to our mod:
 
 ```GDscript
 extends Object
 
-func goToSleep(chain: ModLoaderHookChain):
+func goToSleep():
 	print("Drillbert goes ZzZ...")
-        chain.execute_next()
 
-func wakeUp(chain: ModLoaderHookChain):
+func wakeUp():
 	print("Good morning Drillbert!")
-        chain.execute_next()
 ```
 
-Before we can test it in the game, we need to inform ModLoader that we have a file requiring extension. Hooks can either be registered one by one or a whole file can be registered at once. For the latter it is important, that the functions in the file match the vanilla function names. We can accomplish this by modifying some code in our `mod_main.gd`:
+Before we can test it in the game, we need to inform ModLoader that we have a file requiring extension. We can accomplish this by modifying some code in our `mod_main.gd`:
 
 ```GDscript
 extends Node
@@ -60,16 +59,25 @@ func _init():
 	dir = ModLoaderMod.get_unpacked_dir() + MYMODNAME_MOD_DIR
 	ext_dir = dir + "extensions/"
 	
-	# Add hooks
-	ModLoaderMod.install_script_hooks("res://content/gadgets/drillbot/Drillbot.gd", ext_dir + "content/gadgets/drillbot/Drillbot.gd")
+        # Add extensions
+	ModLoaderMod.install_script_extension(ext_dir + "content/gadgets/drillbot/Drillbot.gd")
 ```
 
 # First Test Run <a name="test"></a>
 💡 **Tip:** Testing your mod in Dev Mode will save you a lot of time. [Read more about it here](https://github.com/DomeKeeperMods/Docs/wiki/Testing-your-Mod).
 
-Unfortunately our newly added hooks do not work out of the box in the editor. To work around this issue, you can use the [mod tool file system context menu](https://wiki.godotmodding.com/guides/modding/tools/mod_tool/#file-system-context-menu) and convert the vanilla file once. Afterward you will be able to test mod hooks as if there were no differences.
+Upon testing it in the game, the command will print in the bottom center `Output` tab whenever Drillbert goes to sleep. But you'll also notice that Drillbert doesn't actually go to sleep because we **overwrote** the original functions from the vanilla script.
 
-⚠️  **Note:** Currently the Mod Loader Mod Development Tool is not included in the current engine build. We will add it in our next release
+To execute the original code from the extended script, we need to call the original methods. To do this, add a super call to the original methods with a prefixed dot.
+
+```GDScript
+func goToSleep():
+	super() # this calls the base class function
+	print("Drillbert goes ZzZ...")
+func wakeUp():
+	super()
+	print("Good morning Drillbert!")
+```
 
 Now, the original methods will be invoked by the game, following our new code. Excellent! We're all set to add a new HUD element.
 

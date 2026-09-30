@@ -35,11 +35,11 @@ Your keeper ID is used everywhere: YAML, property names, file paths and translat
 
 **Don't pick a number like `keeper5`.** You don't need one, because the game gives each keeper its own network number automatically. And if two mods both choose `keeper5`, only the first one gets registered.
 
-Use lowercase letters only. The ID is also turned into the input processor's file name (see Step 4). The example mod uses `keeper5` for simplicity.
+Use lowercase letters only. The ID is also turned into the input processor's file name (see Step 4).
 
 ## Step 2: The upgrade YAML
 
-Create `yaml/upgrades.yaml`. The simplest start is to copy a vanilla keeper entry from the game's `upgrades.yaml` and rename it:
+Create `yaml/upgrades.yaml`. The simplest start is to copy a vanilla keeper entry from the game's `upgrades.yaml` and rename the entry. This example is a reskin of the Engineer, so it keeps the Engineer's script (`Keeper1.gd`, see Step 3) and therefore the Engineer's property names:
 
 ```yaml
 keeperspike:
@@ -49,38 +49,64 @@ keeperspike:
   addslots: [keepersuit, keepersupplement]
   unlockslimits: [keeperspike]
   propertyChanges:
-    - keeperspike.drillStrength = 2
-    - keeperspike.maxSpeed = 56
-    - keeperspike.speedLossPerCarry = 5.7
-    - keeperspike.jetpackStage = 0
-    - keeperspike.acceleration = 5
-    - keeperspike.deceleration = 4
-    - keeperspike.slowdownRecovery = 4
-    - keeperspike.tileKnockback = 7
-    - keeperspike.tileHitCooldown = 0.35
-    - keeperspike.hardtilesmodifier = 1.0
-    - keeperspike.destroyindestructibletiles = false/h
-    - keeperspike.additionalupwardsspeed = 0.0
-    - keeperspike.speedbuff = 0.0
-    - keeperspike.drillbuff = 0.0
-    - keeperspike.zoominmine = 0.0
+    - keeper1.drillStrength = 2
+    - keeper1.maxSpeed = 56
+    - keeper1.speedLossPerCarry = 5.7
+    - keeper1.jetpackStage = 0
+    - keeper1.acceleration = 5
+    - keeper1.deceleration = 4
+    - keeper1.slowdownRecovery = 4
+    - keeper1.tileKnockback = 7
+    - keeper1.tileHitCooldown = 0.35
+    - keeper1.hardtilesmodifier = 1.0
+    - keeper1.destroyindestructibletiles = false/h
+    - keeper.additionalupwardsspeed = 0.0
+    - keeper.speedbuff = 0.0
+    - keeper.drillbuff = 0.0
+    - keeper.zoominmine = 0.0
 ```
+
+The last four lines are **shared keeper properties**. Every keeper script and several gadgets (Lift, Orchard, Mushroom Farm) and caves read them as `keeper.*`, so keep that name. Don't rename them to `keeperspike.*`.
 
 | Key | Meaning |
 |---|---|
 | `type: keeper` | Marks the entry as a keeper. |
 | `scenes.keeper` | Path to your keeper scene, relative to `res://`. |
 | `addslots` | Gadget slots this keeper opens (a keeper suit and a supplement here). |
-| `unlockslimits` | Unlocks upgrades with `limit: [keeper5]`, i.e. your keeper's own tech tree. |
-| `propertyChanges` | Starting stats. They're applied **per player**, so `keeperspike.maxSpeed` becomes `player1.keeperspike.maxSpeed` and so on. |
+| `unlockslimits` | Unlocks upgrades with `limit: [keeperspike]`, i.e. your keeper's own tech tree. |
+| `propertyChanges` | Starting stats. They're applied **per player**, so `keeper1.maxSpeed` becomes `player1.keeper1.maxSpeed` and so on. Two players can both use keeper1-based keepers without overwriting each other. |
 
-> ⚠️ **Property names must match what your script reads.** The example scene reuses the Engineer's script, `Keeper1.gd`, which reads `keeper1.maxSpeed`, `keeper1.acceleration` and so on. It never looks at `keeperspike.*`. If you reuse a vanilla script, use **that keeper's** property names in `propertyChanges`. If you write your own script, read your own ID's properties, e.g. `Data.of(playerId + ".keeperspike.maxSpeed")`.
+> ⚠️ **Property names must match what your script reads.** `Keeper1.gd` reads `keeper1.maxSpeed`, `keeper1.acceleration` and so on, and never looks at `keeperspike.*`. If a property it reads is missing, the keeper doesn't move and the log fills with `Tried to access unknown data player1.keeper1.…`. If you reuse a vanilla script, use **that keeper's** property names.
+
+If you write your own script, you can give it its own properties. Add them to `propertyChanges` next to the ones the base script still needs:
+
+```yaml
+  propertyChanges:
+    - keeperspike.maxSpeed = 80
+    - keeper1.drillStrength = 2
+    # ... the rest of the keeper1.* and keeper.* lines from above
+```
+
+```gdscript
+# KeeperSpike.gd
+extends "res://content/keeper/keeper1/Keeper1.gd"
+
+func currentSpeed() -> float:
+	var s = Data.of(playerId + ".keeperspike.maxSpeed")
+	s += Data.ofOr(playerId + ".keeper.speedBuff", 0)
+	s += Data.ofOr(playerId + ".keeper.additionalupwardsspeed", 0) * abs(move.normalized().y)
+	return s
+```
 
 Tech tree upgrades for your keeper go in the same file. Give them `limit: [keeperspike]` so they only show up when your keeper is picked. See the vanilla `keeper1powerdrill` entry for an example.
 
 ## Step 3: The keeper scene
 
-The easiest way to start is to duplicate a vanilla keeper scene, such as `res://content/keeper/keeper1/Keeper1.tscn`, into your mod folder. 
+The easiest way to start is to duplicate a vanilla keeper scene, such as `res://content/keeper/keeper1/Keeper1.tscn`, into your mod folder.
+
+> ⚠️ **Duplicate it in the Godot editor** (right-click → *Duplicate…*), not by copying the file in your file explorer. A copied `.tscn` keeps the vanilla scene's `uid="uid://…"` in its first line, and two scenes with the same UID clash. If you did copy it, delete the `uid="…"` part from the first line.
+
+The same goes for any new PNG, CSV or other asset you add to your mod: Godot only loads it after the editor has imported it. Open the project in the editor after adding files (or run `godot --headless --import`).
 
 Then change these on the root node:
 
@@ -117,9 +143,11 @@ func modInit() -> void:
 		"keeperspike",
 		load("res://content/keeper/keeper1/spriteframes-skin0-color0.tres"),  # sprite frames
 		load("res://content/icons/loadout_keeper1-skin0.png"),               # loadout icon
-		# load(mod_dir_path.path_join("Keeper5InputProcessor.gd")),          # input processor
+		load(mod_dir_path.path_join("KeeperspikeInputProcessor.gd")),        # input processor
 	)
 ```
+
+`register_keeper` also unlocks your keeper. The unlock is written to the player's save file, so it stays in the save after the mod is uninstalled. That's harmless: the loadout only shows keepers that are registered.
 
 > ⚠️ **Parse the YAML before calling `register_keeper`**, and don't register keepers anywhere except `modInit()`. A keeper registered later won't get a network ID.
 
@@ -171,7 +199,7 @@ func modInit() -> void:
 		"keeperspike",
 		load(mod_dir_path.path_join("sprites/spriteframes-skin0-color0.tres")),
 		load(mod_dir_path.path_join("icons/loadout-skin0.png")),
-		load(mod_dir_path.path_join("Keeper5InputProcessor.gd")),
+		load(mod_dir_path.path_join("KeeperspikeInputProcessor.gd")),
 	)
 
 	for color in range(1, 4):

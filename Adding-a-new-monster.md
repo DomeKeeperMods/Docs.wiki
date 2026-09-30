@@ -15,7 +15,7 @@ To spawn your monster over the network, the game needs two things from your scri
 | `static func get_spawn_data(variant, teamId, ...) -> PackedByteArray` | Host | Packs everything a client needs to spawn the monster into bytes. |
 | `func set_spawn_data(buffer: PackedByteArray)` | Everyone | Unpacks those bytes on the new monster instance. |
 
-`register_monster` refuses to register a breed that is missing either method and prints an error.
+`register_monster` refuses to register a breed whose script doesn't declare `get_spawn_data` itself, and prints an error. (`set_spawn_data` has an empty default in `Monster`, so leaving it out isn't caught. Your monster just won't get its spawn data.)
 
 ## Folder structure
 
@@ -32,6 +32,10 @@ Test-Monster/
 ## Step 1: The monster scene
 
 Create a scene whose root node is an `Area2D` with your monster script attached. Use `Walker.tscn` as a template.
+
+> ⚠️ **Duplicate vanilla scenes in the Godot editor** (right-click → *Duplicate…*), not by copying the file in your file explorer. A copied `.tscn` keeps the vanilla scene's `uid="uid://…"` in its first line, and two scenes with the same UID clash. If you did copy it, delete the `uid="…"` part from the first line.
+>
+> New PNGs, sprite sheets and other assets only load after the editor has imported them. Open the project in the editor after adding files (or run `godot --headless --import`).
 
 | Setting | Value | Why |
 |---|---|---|
@@ -51,6 +55,8 @@ Children:
 ## Step 2: The monster script
 
 Your script must `extend Monster`. The base class handles health, stun, hit flashes and syncing. You override the hooks you need:
+
+> ⚠️ **Build a new monster; don't extend a vanilla one** (e.g. `extends Flyer`). Vanilla monsters rely on their own breed's properties and network phases, and `register_monster` only sees a `get_spawn_data` that is declared in your script itself, not one inherited from a vanilla monster. Copy the code you need into your own script instead.
 
 | Hook | When it's called |
 |---|---|
